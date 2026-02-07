@@ -1,0 +1,128 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "合作診所管理";
+}
+
+
+
+@* //控制前端 Metronic 的 kt-subheader 區段 (含導覽列Breadcrumbs) *@
+@using Neuronox.ViewModel;
+@{
+    SubheaderAndBreadcrumbs _sab = new SubheaderAndBreadcrumbs();
+    _sab.IsSubheaderHidden = false;
+    _sab.Subheader__title = "合作診所管理";
+    _sab.Breadcrumbs.Add(new Breadcrumb { Link = "#", LinkText = "首頁", IsActive = false });
+    //_sab.Breadcrumbs.Add(new Breadcrumb { Link = "", LinkText = "This Page", IsActive = true });
+    ViewBag.thisSAB = _sab;
+}
+
+
+@section HEAD_PAGE_STYLES{
+    <link href="~/assetsV6/vendors/custom/datatables/datatables.bundle.css" rel="stylesheet" type="text/css" />
+    <link href="~/CSS/ddSmartDatatables2.css" rel="stylesheet" />
+}
+
+
+@section BOTTOM_Page_Scripts{
+    <script src="~/assetsV6/vendors/custom/datatables/datatables.bundle.js" type="text/javascript"></script>
+
+    <script src="~/JS/ddSmartDatatables2.js"></script>
+    <script>
+
+        var G_CustomizeFuncs = Object;
+
+        G_CustomizeFuncs['myFnName1'] = function (thisID) {
+            alert('按下「邀请码成生作业」按鈕，table id=' + thisID);
+        };
+
+        G_CustomizeFuncs['myFnName2'] = function (thisID, _ddObjKey) {
+            Swal.fire({
+                title: '<strong>预计下一阶段<u>开发</u></strong>',
+                type: 'info',
+                html:
+                    `
+                    查看并记录与会员联络的历程!
+                    `,
+                showCloseButton: false,
+                showCancelButton: false,
+                focusConfirm: false
+            });
+
+            return;
+            //alert('這是第1個按鈕 table id=' + thisID + ',' + _ddObjKey);
+            //ddDatatablesDataSourceAjaxClient.ddObjReload(_ddObjKey).ajax.reload();
+        };
+
+
+        //obj 的 key 名稱為 [class = dd_datatables] 的table tag 上的 data-controllers 與 data-action 的組合（以_接串）
+        //例：    <table class="dd_datatables table" data-controllers="CRM_eMember" data-action="DataTables_Config_Data_A"></table>
+        //       其 key 名稱 =  'CRM_eMember' + '_' + 'DataTables_Config_Data_A'
+        var G_actionColumnDefs_Render = {
+            Role_DataTables_List: function (data, type, full, meta) {
+
+
+                if (full.IsForSystem == 0 ||full.IsForSystem == 1) {
+
+                    return `@*
+                        <span class="dropdown">
+                            <a href="#" class="btn btn-sm btn-clean btn-icon btn-icon-md" data-toggle="dropdown" aria-expanded="true">
+                                <i class="la la-ellipsis-h"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a href="#" class="dropdown-item dd_fn" data-id="` + full.ID + `" data-my-fn-name="myFnName1"><i class="la la-trash"></i> 卷号成生</a>
+                                <a href="#" class="dropdown-item dd_fn" data-id="` + full.ID + `" data-my-fn-name="myFnName2"><i class="la la-edit"></i> 自訂義功能2</a>
+                                <a href="#" class="dropdown-item dd_default_del_fn" data-id="` + full.ID + `"  data-this-row-info="` + _thisRowDataShortInfo + `"><i class="la la-trash"></i> Delete It!</a>
+                            </div>
+                        </span>
+                        *@
+                        `;
+                } else {
+                    var _thisRowDataShortInfo = "<span>" + Object.values(full)[1] + "</span>";
+
+                    for (var i = 2; i <= 4; i++) {
+                        if (Object.values(full)[i] !== undefined) _thisRowDataShortInfo += "<span>" + Object.values(full)[i] + "</span>";
+                    }
+                    return `
+                        <span class="dropdown">
+                            <a href="#" class="btn btn-sm btn-clean btn-icon btn-icon-md" data-toggle="dropdown" aria-expanded="true">
+                              <i class="la la-ellipsis-h"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right">
+                                <a href="#" class="dropdown-item dd_default_edit_fn" data-row="` + meta.row + `" data-id="` + full.ID + `" data-this-row-info="` + _thisRowDataShortInfo + `"><i class="la la-edit"></i> 修改</span>
+                                <a href="#" class="dropdown-item dd_default_del_fn" data-id="` + full.ID + `"  data-this-row-info="` + _thisRowDataShortInfo + `"><i class="la la-trash"></i> 删除</a>
+                            </div>
+                        </span>
+                        `;
+                }
+
+            }
+
+        };
+    </script>
+
+}
+
+
+
+<div class="row">
+    <div class="col-lg-12">
+        <div class="kt-portlet kt-portlet--mobile">
+            <div class="kt-portlet__body kt-portlet__body--fit">
+                <!--begin: Datatable -->
+                <table class="dd_datatables table table-striped table-bordered table-hover table-checkable"
+                       data-default-add-btn-hidden="--hidden"
+                       data-controllers="BE_Clinic" data-action="DataTables_List" data-page-length="10"></table>
+                <!--end: Datatable -->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<!--begin::Modal --dd模组使用，勿删除-->
+@Html.Partial("~/Views/Shared/_dd_DataTable_Form_Modal.cshtml")
+<!--end::Modal-->

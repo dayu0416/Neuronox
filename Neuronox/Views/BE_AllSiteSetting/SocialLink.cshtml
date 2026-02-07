@@ -1,0 +1,120 @@
+﻿
+@model Neuronox.Models.SiteSetting
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "社群平台鏈結設定";
+}
+
+
+@* //控制前端 Metronic 的 kt-subheader 區段 (含導覽列Breadcrumbs) *@
+@using Neuronox.ViewModel;
+@{
+    SubheaderAndBreadcrumbs _sab = new SubheaderAndBreadcrumbs();
+    _sab.IsSubheaderHidden = false;
+    _sab.Subheader__title = "社群平台鏈結設定";
+    _sab.Breadcrumbs.Add(new Breadcrumb { Link = "#", LinkText = "全站設定", IsActive = false });
+    //_sab.Breadcrumbs.Add(new Breadcrumb { Link = "", LinkText = "This Page", IsActive = true });
+    ViewBag.thisSAB = _sab;
+}
+
+@section HEAD_PAGE_STYLES{
+
+}
+
+@section BOTTOM_Page_Scripts{
+    <script src="~/JS/BE_AllSiteSetting/SocialLink.js"></script>
+}
+
+<div class="kt-portlet">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <h3 class="kt-portlet__head-title">
+                社群平台鏈結設定
+            </h3>
+        </div>
+    </div>
+    <!--Form-->
+    <form id="eForm" class="kt-form">
+        <input type="hidden" name="UID" value="@(Model.UID)" />
+        <div class="kt-portlet__body">
+            <div class="row">
+                <div class="col-xl-1"></div>
+                <div class="col-xl-10">
+                    <div class="kt-section kt-section--first">
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">Facebook:</label>
+                            <div class="col-9">
+                                <input name="Link_FB" value="@(Model.Link_FB)" class="form-control" />
+                                <span class="form-text text-muted">Facebook 專頁的鏈結</span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">Blog:</label>
+                            <div class="col-9">
+                                <input name="Link_Blog" value="@(Model.Link_Blog)" class="form-control" />
+                                <span class="form-text text-muted">Blog 的鏈結</span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">Line:</label>
+                            <div class="col-9">
+                                <input name="Link_Line" value="@(Model.Link_Line)" class="form-control" />
+                                <span class="form-text text-muted">加好友或 Line@@ 的鏈結</span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">Youtube:</label>
+                            <div class="col-9">
+                                <input name="Link_Youtube" value="@(Model.Link_Youtube)" class="form-control" />
+                                <span class="form-text text-muted">Youtube 專區的鏈結</span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">WeChat:</label>
+                            <div class="col-9">
+                                <input name="Link_WeChat" value="@(Model.Link_WeChat)" class="form-control" />
+                                <span class="form-text text-muted">WeChat 公眾號/服務號的鏈結</span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">LinkIn:</label>
+                            <div class="col-9">
+                                <input name="Link_LinkIn" value="@(Model.Link_LinkIn)" class="form-control" />
+                                <span class="form-text text-muted">Youtube 專區的鏈結</span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">IG:</label>
+                            <div class="col-9">
+                                <input name="Link_IG" value="@(Model.Link_IG)" class="form-control" />
+                                <span class="form-text text-muted">WeChat 公眾號/服務號的鏈結</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-1"></div>
+            </div>
+
+        </div>
+        <div class="kt-portlet__foot">
+            <div class="row">
+                <div class="col-xl-1"></div>
+                <div class="col-xl-10">
+
+                    <div class="kt-form__actions">
+                        <div class="row">
+                            <div class="col-3"></div>
+                            <div class="col-9">
+                                <button type="submit" class="btn btn-success btn-wide">送出</button>
+                                <button type="reset" class="btn btn-secondary">重設</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-1"></div>
+            </div>
+        </div>
+
+    </form>
+    <!--end::Form-->
+</div>

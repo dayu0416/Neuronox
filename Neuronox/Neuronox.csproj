@@ -1,0 +1,805 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{1AEECA38-84B0-49E2-B064-D0698D175321}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Neuronox</RootNamespace>
+    <AssemblyName>Neuronox</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="MvcPaging, Version=2.1.13.46, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\MvcPaging.2.1.13\lib\net40\MvcPaging.dll</HintPath>
+    </Reference>
+    <Reference Include="NLog, Version=4.0.0.0, Culture=neutral, PublicKeyToken=5120e14c03d0593c, processorArchitecture=MSIL">
+      <HintPath>..\packages\NLog.4.7.14\lib\net45\NLog.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.4.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.4\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.4\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.4\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\LoginFilter.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\BE_AboutUsSettingController.cs" />
+    <Compile Include="Controllers\BE_AdvisoryController.cs" />
+    <Compile Include="Controllers\BE_AllSiteSettingController.cs" />
+    <Compile Include="Controllers\BE_BlogController.cs" />
+    <Compile Include="Controllers\BE_CaseController.cs" />
+    <Compile Include="Controllers\BE_ClinicController.cs" />
+    <Compile Include="Controllers\BE_HomeSettingController.cs" />
+    <Compile Include="Controllers\BE_PagePhotoController.cs" />
+    <Compile Include="Controllers\BE_PartialHTMLController.cs" />
+    <Compile Include="Controllers\BE_ServiceController.cs" />
+    <Compile Include="Controllers\DashboardController.cs" />
+    <Compile Include="Controllers\FrontEndDataController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\LogoutController.cs" />
+    <Compile Include="Controllers\MenusController.cs" />
+    <Compile Include="Controllers\PluginController.cs" />
+    <Compile Include="Controllers\RoleController.cs" />
+    <Compile Include="Controllers\RolesController.cs" />
+    <Compile Include="Controllers\TinyMCEController.cs" />
+    <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Controllers\_LayoutController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\CustomHelper.cs" />
+    <Compile Include="Helpers\Utilities.cs" />
+    <Compile Include="Models\Advisory.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Clinic.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CMSModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CMSModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CMSModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CMSModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CMSModel.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DataTablesColumns.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\DataTablesConfig.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Menu.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\MenuRole.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PageContent.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PagePhoto.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PartialHTML.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Role.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SiteSetting.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\SP_Login_Result.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\sysdiagrams.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\User.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\UserRole.cs">
+      <DependentUpon>CMSModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utilities\AyuHtml.cs" />
+    <Compile Include="Utilities\ILog.cs" />
+    <Compile Include="Utilities\PhotoTypeDic.cs" />
+    <Compile Include="ViewModel\Ajax.cs" />
+    <Compile Include="ViewModel\Login.cs" />
+    <Compile Include="ViewModel\Subheader_with_Breadcrumbs.cs" />
+    <Compile Include="ViewModel\WebMenu.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Css\1150.css" />
+    <Content Include="Css\1410.css" />
+    <Content Include="Css\1600.css" />
+    <Content Include="Css\600.css" />
+    <Content Include="Css\all.css" />
+    <Content Include="Css\BE_PagePhoto\PhotoManager.css" />
+    <Content Include="Css\BE_PartialHTML\EditingMode.css" />
+    <Content Include="Css\BE_PartialHTML\EditingModeV1.1.css" />
+    <Content Include="Css\ddSmartDatatables2.css" />
+    <Content Include="Css\ddSmartDatatables2.min.css" />
+    <Content Include="Css\ddSmartDatatables3.css" />
+    <Content Include="Css\ddSmartDatatables3.min.css" />
+    <Content Include="Css\global_V6.css" />
+    <Content Include="Css\global_V6.min.css" />
+    <Content Include="Css\layout.css" />
+    <Content Include="Css\Login.css" />
+    <Content Include="Css\Login.min.css" />
+    <Content Include="Css\Menus\List.css" />
+    <Content Include="Css\Menus\List4CaseListByType.css" />
+    <Content Include="Css\Menus\List4Service.css" />
+    <Content Include="Css\Menus\List4ServiceListByType.css" />
+    <Content Include="Css\Plugin_Adj\for_case_template.css" />
+    <Content Include="Css\Plugin_Adj\summernote.css" />
+    <Content Include="Css\reset.min.css" />
+    <Content Include="Css\swiper-bundle.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Images\150_150.png" />
+    <Content Include="Images\arrow-down.gif" />
+    <Content Include="Images\BE\343_Web_Design_Doodle_Concept.jpg" />
+    <Content Include="Images\BE\39550.png" />
+    <Content Include="Images\BE\png.png" />
+    <Content Include="Images\BE\welcome-text.png" />
+    <Content Include="Images\BE_PagePhoto\noImage_bg.jpg" />
+    <Content Include="Images\BottomBN_M_20250516.jpg" />
+    <Content Include="Images\BottomBN_PC_20250516.jpg" />
+    <Content Include="Images\case-bg01.jpg" />
+    <Content Include="Images\feature3.png" />
+    <Content Include="Images\feature3_mobile.png" />
+    <Content Include="Images\feature3_pc.png" />
+    <Content Include="Images\certificate.png" />
+    <Content Include="Images\icon_fore.png" />
+    <Content Include="Images\icon_last.png" />
+    <Content Include="Images\icon_Line.png" />
+    <Content Include="Images\icon_LineM.png" />
+    <Content Include="Images\icon_next.png" />
+    <Content Include="Images\icon_prev.png" />
+    <Content Include="Images\logo.png" />
+    <Content Include="Images\mobile-clinic-bg.jpg" />
+    <Content Include="Images\model.png" />
+    <Content Include="Images\Noimage1024x683.jpg" />
+    <Content Include="Images\Noimage500x700.jpg" />
+    <Content Include="Images\NoImage662x588.jpg" />
+    <Content Include="Images\Noimage800x534.jpg" />
+    <Content Include="Images\noPhoto.jpg" />
+    <Content Include="Images\pc-clinic-bg.jpg" />
+    <Content Include="Images\search.gif" />
+    <Content Include="Images\search.png" />
+    <Content Include="Images\slide1_1500_2000.jpg" />
+    <Content Include="Images\slide1_1500_2000XXX.jpg" />
+    <Content Include="Images\slide1_630_1400.jpg" />
+    <Content Include="Images\slide1_m.jpg" />
+    <Content Include="Images\slide2_1500_1780.jpg" />
+    <Content Include="Images\slide2_1500_2000.jpg" />
+    <Content Include="Images\slide2_m.jpg" />
+    <Content Include="Images\slide2_m.png" />
+    <Content Include="Images\slogn.png" />
+    <Content Include="Images\title_DNA.png" />
+    <Content Include="Images\_UL_TinyMCE\0022aefc-4394-4d8f-9784-da6cdb12ff29.jpg" />
+    <Content Include="Images\_UL_TinyMCE\1327ee0d-04df-4bca-8e70-873541e5d5ad.jpg" />
+    <Content Include="Images\_UL_TinyMCE\1dade779-edf6-4acc-963c-5bff527a0613.jpg" />
+    <Content Include="Images\_UL_TinyMCE\22b97e2f-f36c-4f62-a30a-dce86c938eca.jpg" />
+    <Content Include="Images\_UL_TinyMCE\294f0d47-5265-4801-9ae2-4f20504dc42d.jpg" />
+    <Content Include="Images\_UL_TinyMCE\32ed18be-a629-4f06-a659-7b7aa0d44cde.jpg" />
+    <Content Include="Images\_UL_TinyMCE\40558d99-4c60-4a8c-8ee5-d1940fb05b05.jpg" />
+    <Content Include="Images\_UL_TinyMCE\56aa0420-599b-429f-b7ee-2bc0e6046ab3.jpg" />
+    <Content Include="Images\_UL_TinyMCE\7a8c453b-6c0b-4202-932b-0ce83c8dfb2f.jpg" />
+    <Content Include="Images\_UL_TinyMCE\8a0be780-7f7c-4305-91ff-22f2ab278217.jpg" />
+    <Content Include="Images\_UL_TinyMCE\8ab66af0-b5eb-40b1-9305-95ace868e699.png" />
+    <Content Include="Images\_UL_TinyMCE\93fd3fb4-c54e-47bf-bbc2-289b6317c59e.png" />
+    <Content Include="Images\_UL_TinyMCE\99eb461f-9bff-45c4-a6a3-4b1156b1058e.jpg" />
+    <Content Include="Images\_UL_TinyMCE\a1e6e88b-f53c-4260-a114-a0b7b2036e1b.jpg" />
+    <Content Include="Images\_UL_TinyMCE\ac6d2753-6a38-4a06-a889-7461575ba52a.jpg" />
+    <Content Include="Images\_UL_TinyMCE\aef03df7-2463-4004-901b-06fa157e7831.jpg" />
+    <Content Include="Images\_UL_TinyMCE\e08ff09a-0334-4501-8e6b-5b8ffe069e89.jpg" />
+    <Content Include="Images\_UL_TinyMCE\e2a64773-418b-4c61-a300-7d610e611b91.jpg" />
+    <Content Include="Images\_UL_TinyMCE\e9bd1cc5-1ce8-4482-8fc2-20ae344ec5cc.jpg" />
+    <Content Include="Images\_UL_TinyMCE\f429be6d-3a94-4f15-9d81-17275b0a9967.jpg" />
+    <Content Include="Images\_UL_TinyMCE\f60bf6fa-aa9b-4602-a957-585dda7d408c.jpg" />
+    <Content Include="Images\_UL_TinyMCE\f8949b5b-6641-4eee-ae1c-595fb29739b2.jpg" />
+    <Content Include="Images\_UL_TinyMCE\fb4fe759-6822-4936-9b6d-3d095c54050e.jpg" />
+    <Content Include="Images\_UL_TinyMCE\febfe0f4-3b78-48a6-8bc8-2400276d4b33.jpg" />
+    <Content Include="Js\BE_AboutSetting\DT_Chronology.js" />
+    <Content Include="Js\BE_Advisory\DT_Advisory.js" />
+    <Content Include="Js\BE_Advisory\SEO.js" />
+    <Content Include="Js\BE_AllSiteSetting\GA_GTM.js" />
+    <Content Include="Js\BE_AllSiteSetting\Links.js" />
+    <Content Include="Js\BE_AllSiteSetting\Mail.js" />
+    <Content Include="Js\BE_AllSiteSetting\PartialHTML.js" />
+    <Content Include="Js\BE_AllSiteSetting\SEO.js" />
+    <Content Include="Js\BE_AllSiteSetting\SocialLink.js" />
+    <Content Include="Js\BE_Blog\ListByType.js" />
+    <Content Include="Js\BE_Blog\SEO.js" />
+    <Content Include="Js\BE_Case\ListByType.js" />
+    <Content Include="Js\BE_Case\SEO.js" />
+    <Content Include="Js\BE_HomeSetting\SEO.js" />
+    <Content Include="Js\BE_PagePhoto\PhotoManager.js" />
+    <Content Include="Js\BE_PartialHTML\EditingMode.js" />
+    <Content Include="Js\BE_PartialHTML\EditingModeV1.1.js" />
+    <Content Include="Js\BE_Service\ListByType.js" />
+    <Content Include="Js\BE_VaserSetting\SEO.js" />
+    <Content Include="Js\ckeditor5\15.0.0\inline\ckeditor.js" />
+    <Content Include="Js\ckeditor5\ckeditor.js" />
+    <Content Include="Js\ckeditor5\config.js" />
+    <Content Include="Js\ddSmartDatatables2.js" />
+    <Content Include="Js\ddSmartDatatables2.min.js" />
+    <Content Include="Js\device.min.js" />
+    <Content Include="Js\frontend.js" />
+    <Content Include="Js\Global.js" />
+    <Content Include="Js\Global.min.js" />
+    <Content Include="Js\jquery-3.6.0.min.js" />
+    <Content Include="Js\Login\login-general.js" />
+    <Content Include="Js\Menus\List.js" />
+    <Content Include="Js\owl.carousel.min.js" />
+    <Content Include="Js\Sortable.min.js" />
+    <Content Include="Js\swiper-bundle.min.js" />
+    <Content Include="Js\Viewpoint\all.js" />
+    <Content Include="Kit\AOS\aos.css" />
+    <Content Include="Kit\AOS\aos.js" />
+    <Content Include="Kit\bootstrap-5.1.3\bootstrap.min.css" />
+    <Content Include="Kit\FontAwesome-5.15.4\all.min.js" />
+    <Content Include="Kit\jQuery-3.6.0\jQuery.js" />
+    <Content Include="Kit\owlcarousel2-2.3.4\owl.carousel.min.css" />
+    <Content Include="Kit\owlcarousel2-2.3.4\owl.carousel.min.js" />
+    <Content Include="Kit\owlcarousel2-2.3.4\owl.theme.default.min.css" />
+    <Content Include="Plugin\aos\aos.css" />
+    <Content Include="Plugin\aos\aos.js" />
+    <Content Include="Plugin\summernote-master\dist\lang\summernote-zh-CN.js" />
+    <Content Include="Plugin\summernote-master\dist\lang\summernote-zh-CN.min.js" />
+    <Content Include="Plugin\summernote-master\dist\lang\summernote-zh-TW.js" />
+    <Content Include="Plugin\summernote-master\dist\lang\summernote-zh-TW.min.js" />
+    <Content Include="Plugin\summernote-master\dist\plugin\databasic\summernote-ext-databasic.css" />
+    <Content Include="Plugin\summernote-master\dist\plugin\databasic\summernote-ext-databasic.js" />
+    <Content Include="Plugin\summernote-master\dist\plugin\hello\summernote-ext-hello.js" />
+    <Content Include="Plugin\summernote-master\dist\plugin\specialchars\summernote-ext-specialchars.js" />
+    <Content Include="Plugin\summernote-master\dist\summernote-bs4.css" />
+    <Content Include="Plugin\summernote-master\dist\summernote-bs4.js" />
+    <Content Include="Plugin\summernote-master\dist\summernote-bs4.min.js" />
+    <Content Include="Plugin\summernote-master\dist\summernote-lite.css" />
+    <Content Include="Plugin\summernote-master\dist\summernote-lite.js" />
+    <Content Include="Plugin\summernote-master\dist\summernote.css" />
+    <Content Include="Plugin\summernote-master\dist\summernote.js" />
+    <Content Include="Plugin\summernote-master\dist\summernote.min.js" />
+    <Content Include="Plugin\summernote-master\examples\airmode.html" />
+    <Content Include="Plugin\summernote-master\examples\bs2.html" />
+    <Content Include="Plugin\summernote-master\examples\bs3.html" />
+    <Content Include="Plugin\summernote-master\examples\bs4.html" />
+    <Content Include="Plugin\summernote-master\examples\codemirror.html" />
+    <Content Include="Plugin\summernote-master\examples\codeview-filter.html" />
+    <Content Include="Plugin\summernote-master\examples\custom-style.html" />
+    <Content Include="Plugin\summernote-master\examples\example.css" />
+    <Content Include="Plugin\summernote-master\examples\external-api.html" />
+    <Content Include="Plugin\summernote-master\examples\hint-emoji.html" />
+    <Content Include="Plugin\summernote-master\examples\hint-symbols_mathematical-symbols_Greek-letters.html" />
+    <Content Include="Plugin\summernote-master\examples\hint-userdefine.html" />
+    <Content Include="Plugin\summernote-master\examples\ie8.html" />
+    <Content Include="Plugin\summernote-master\examples\jquery-custom-event.html" />
+    <Content Include="Plugin\summernote-master\examples\lang.html" />
+    <Content Include="Plugin\summernote-master\examples\link-blank.html" />
+    <Content Include="Plugin\summernote-master\examples\lite.html" />
+    <Content Include="Plugin\summernote-master\examples\ondialog-multitab.html" />
+    <Content Include="Plugin\summernote-master\examples\ondialog.html" />
+    <Content Include="Plugin\summernote-master\examples\placeholder.html" />
+    <Content Include="Plugin\summernote-master\examples\plugin-hello.html" />
+    <Content Include="Plugin\summernote-master\examples\textarea.html" />
+    <Content Include="Plugin\summernote-master\examples\toolbar-container.html" />
+    <Content Include="Plugin\summernote-master\examples\with-google-font.html" />
+    <Content Include="Plugin\swiper_433\.eslintrc.js" />
+    <Content Include="Plugin\swiper_433\demos\010-default.html" />
+    <Content Include="Plugin\swiper_433\demos\020-navigation.html" />
+    <Content Include="Plugin\swiper_433\demos\030-pagination.html" />
+    <Content Include="Plugin\swiper_433\demos\040-pagination-dynamic.html" />
+    <Content Include="Plugin\swiper_433\demos\050-pagination-progress.html" />
+    <Content Include="Plugin\swiper_433\demos\060-pagination-fraction.html" />
+    <Content Include="Plugin\swiper_433\demos\070-pagination-custom.html" />
+    <Content Include="Plugin\swiper_433\demos\080-scrollbar.html" />
+    <Content Include="Plugin\swiper_433\demos\090-vertical.html" />
+    <Content Include="Plugin\swiper_433\demos\100-space-between.html" />
+    <Content Include="Plugin\swiper_433\demos\110-slides-per-view.html" />
+    <Content Include="Plugin\swiper_433\demos\120-slides-per-view-auto.html" />
+    <Content Include="Plugin\swiper_433\demos\130-centered.html" />
+    <Content Include="Plugin\swiper_433\demos\140-centered-auto.html" />
+    <Content Include="Plugin\swiper_433\demos\150-freemode.html" />
+    <Content Include="Plugin\swiper_433\demos\160-scroll-container.html" />
+    <Content Include="Plugin\swiper_433\demos\170-slides-per-column.html" />
+    <Content Include="Plugin\swiper_433\demos\180-nested.html" />
+    <Content Include="Plugin\swiper_433\demos\190-grab-cursor.html" />
+    <Content Include="Plugin\swiper_433\demos\200-infinite-loop.html" />
+    <Content Include="Plugin\swiper_433\demos\210-infinite-loop-with-slides-per-group.html" />
+    <Content Include="Plugin\swiper_433\demos\220-effect-fade.html" />
+    <Content Include="Plugin\swiper_433\demos\230-effect-cube.html" />
+    <Content Include="Plugin\swiper_433\demos\240-effect-coverflow.html" />
+    <Content Include="Plugin\swiper_433\demos\250-effect-flip.html" />
+    <Content Include="Plugin\swiper_433\demos\260-keyboard-control.html" />
+    <Content Include="Plugin\swiper_433\demos\270-mousewheel-control.html" />
+    <Content Include="Plugin\swiper_433\demos\280-autoplay.html" />
+    <Content Include="Plugin\swiper_433\demos\290-dynamic-slides.html" />
+    <Content Include="Plugin\swiper_433\demos\300-thumbs-gallery.html" />
+    <Content Include="Plugin\swiper_433\demos\310-thumbs-gallery-loop.html" />
+    <Content Include="Plugin\swiper_433\demos\320-multiple-swipers.html" />
+    <Content Include="Plugin\swiper_433\demos\330-hash-navigation.html" />
+    <Content Include="Plugin\swiper_433\demos\340-history.html" />
+    <Content Include="Plugin\swiper_433\demos\350-rtl.html" />
+    <Content Include="Plugin\swiper_433\demos\360-parallax.html" />
+    <Content Include="Plugin\swiper_433\demos\370-lazy-load-images.html" />
+    <Content Include="Plugin\swiper_433\demos\380-responsive-breakpoints.html" />
+    <Content Include="Plugin\swiper_433\demos\390-autoheight.html" />
+    <Content Include="Plugin\swiper_433\demos\400-zoom.html" />
+    <Content Include="Plugin\swiper_433\demos\410-virtual-slides.html" />
+    <Content Include="Plugin\swiper_433\demos\420-custom-plugin.html" />
+    <Content Include="Plugin\swiper_433\demos\430-slideable-menu.html" />
+    <Content Include="Plugin\swiper_433\dist\css\swiper.css" />
+    <Content Include="Plugin\swiper_433\dist\css\swiper.min.css" />
+    <Content Include="Plugin\swiper_433\dist\js\swiper.esm.bundle.js" />
+    <Content Include="Plugin\swiper_433\dist\js\swiper.esm.js" />
+    <Content Include="Plugin\swiper_433\dist\js\swiper.js" />
+    <Content Include="Plugin\swiper_433\dist\js\swiper.min.js" />
+    <Content Include="Plugin\swiper_433\gulpfile.js" />
+    <Content Include="Plugin\swiper_433\package.js" />
+    <Content Include="Plugin\swiper_433\playground\index.html" />
+    <Content Include="Plugin\swiper_433\scripts\banner.js" />
+    <Content Include="Plugin\swiper_433\scripts\build-config.js" />
+    <Content Include="Plugin\swiper_433\scripts\build-js.js" />
+    <Content Include="Plugin\swiper_433\scripts\build-less.js" />
+    <Content Include="Plugin\swiper_433\scripts\gulpfile.js" />
+    <Content Include="Plugin\swiper_433\src\components\a11y\a11y.js" />
+    <Content Include="Plugin\swiper_433\src\components\autoplay\autoplay.js" />
+    <Content Include="Plugin\swiper_433\src\components\controller\controller.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\breakpoints\getBreakpoint.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\breakpoints\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\breakpoints\setBreakpoint.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\check-overflow\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\classes\addClasses.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\classes\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\classes\removeClasses.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\core-class.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\defaults.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\events\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\events\onClick.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\events\onResize.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\events\onTouchEnd.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\events\onTouchMove.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\events\onTouchStart.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\grab-cursor\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\grab-cursor\setGrabCursor.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\grab-cursor\unsetGrabCursor.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\images\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\images\loadImage.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\images\preloadImages.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\loop\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\loop\loopCreate.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\loop\loopDestroy.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\loop\loopFix.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\manipulation\addSlide.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\manipulation\appendSlide.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\manipulation\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\manipulation\prependSlide.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\manipulation\removeAllSlides.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\manipulation\removeSlide.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\slide\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\slide\slideNext.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\slide\slidePrev.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\slide\slideReset.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\slide\slideTo.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\slide\slideToClickedSlide.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\slide\slideToClosest.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\slide\slideToLoop.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\transition\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\transition\setTransition.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\transition\transitionEnd.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\transition\transitionStart.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\translate\getTranslate.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\translate\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\translate\maxTranslate.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\translate\minTranslate.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\translate\setTranslate.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\update\index.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\update\updateActiveIndex.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\update\updateAutoHeight.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\update\updateClickedSlide.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\update\updateProgress.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\update\updateSize.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\update\updateSlides.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\update\updateSlidesClasses.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\update\updateSlidesOffset.js" />
+    <Content Include="Plugin\swiper_433\src\components\core\update\updateSlidesProgress.js" />
+    <Content Include="Plugin\swiper_433\src\components\effect-coverflow\effect-coverflow.js" />
+    <Content Include="Plugin\swiper_433\src\components\effect-cube\effect-cube.js" />
+    <Content Include="Plugin\swiper_433\src\components\effect-fade\effect-fade.js" />
+    <Content Include="Plugin\swiper_433\src\components\effect-flip\effect-flip.js" />
+    <Content Include="Plugin\swiper_433\src\components\hash-navigation\hash-navigation.js" />
+    <Content Include="Plugin\swiper_433\src\components\history\history.js" />
+    <Content Include="Plugin\swiper_433\src\components\keyboard\keyboard.js" />
+    <Content Include="Plugin\swiper_433\src\components\lazy\lazy.js" />
+    <Content Include="Plugin\swiper_433\src\components\mousewheel\mousewheel.js" />
+    <Content Include="Plugin\swiper_433\src\components\navigation\navigation.js" />
+    <Content Include="Plugin\swiper_433\src\components\pagination\pagination.js" />
+    <Content Include="Plugin\swiper_433\src\components\parallax\parallax.js" />
+    <Content Include="Plugin\swiper_433\src\components\scrollbar\scrollbar.js" />
+    <Content Include="Plugin\swiper_433\src\components\virtual\virtual.js" />
+    <Content Include="Plugin\swiper_433\src\components\zoom\zoom.js" />
+    <Content Include="Plugin\swiper_433\src\modules\browser\browser.js" />
+    <Content Include="Plugin\swiper_433\src\modules\device\device.js" />
+    <Content Include="Plugin\swiper_433\src\modules\observer\observer.js" />
+    <Content Include="Plugin\swiper_433\src\modules\resize\resize.js" />
+    <Content Include="Plugin\swiper_433\src\modules\support\support.js" />
+    <Content Include="Plugin\swiper_433\src\swiper.js" />
+    <Content Include="Plugin\swiper_433\src\utils\browser.js" />
+    <Content Include="Plugin\swiper_433\src\utils\class.js" />
+    <Content Include="Plugin\swiper_433\src\utils\device.js" />
+    <Content Include="Plugin\swiper_433\src\utils\dom.js" />
+    <Content Include="Plugin\swiper_433\src\utils\support.js" />
+    <Content Include="Plugin\swiper_433\src\utils\utils.js" />
+    <Content Include="Plugin\venobox\venobox.css" />
+    <Content Include="Plugin\venobox\venobox.js" />
+    <Content Include="Plugin\venobox\venobox.min.css" />
+    <Content Include="Plugin\venobox\venobox.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="webfonts\fa-brands-400.svg" />
+    <Content Include="webfonts\fa-regular-400.svg" />
+    <Content Include="webfonts\fa-solid-900.svg" />
+    <EntityDeploy Include="Models\CMSModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>CMSModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\CMSModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>CMSModel.Context.cs</LastGenOutput>
+      <DependentUpon>CMSModel.edmx</DependentUpon>
+    </Content>
+    <Content Include="Models\CMSModel.edmx.diagram">
+      <DependentUpon>CMSModel.edmx</DependentUpon>
+    </Content>
+    <Content Include="Models\CMSModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CMSModel.edmx</DependentUpon>
+      <LastGenOutput>CMSModel.cs</LastGenOutput>
+    </Content>
+    <Content Include="Plugin\summernote-master\dist\font\summernote.eot" />
+    <Content Include="Plugin\summernote-master\dist\font\summernote.ttf" />
+    <Content Include="Plugin\summernote-master\dist\font\summernote.woff" />
+    <Content Include="Plugin\summernote-master\dist\summernote-bs4.js.map" />
+    <Content Include="Plugin\summernote-master\dist\summernote-lite.js.map" />
+    <Content Include="Plugin\summernote-master\dist\summernote.js.map" />
+    <Content Include="Plugin\summernote-master\examples\symbols_mathematical-symbols_Greek-letters.json" />
+    <Content Include="Plugin\swiper_433\.editorconfig" />
+    <Content Include="Plugin\swiper_433\.eslintignore" />
+    <Content Include="Plugin\swiper_433\.github\ISSUE_TEMPLATE.md" />
+    <Content Include="Plugin\swiper_433\.github\PULL_REQUEST_TEMPLATE.md" />
+    <Content Include="Plugin\swiper_433\.gitignore" />
+    <Content Include="Plugin\swiper_433\.npmignore" />
+    <Content Include="Plugin\swiper_433\.travis.yml" />
+    <Content Include="Plugin\swiper_433\Architecture.md" />
+    <Content Include="Plugin\swiper_433\bower.json" />
+    <Content Include="Plugin\swiper_433\CHANGELOG.md" />
+    <Content Include="Plugin\swiper_433\component.json" />
+    <Content Include="Plugin\swiper_433\composer.json" />
+    <Content Include="Plugin\swiper_433\CONTRIBUTING.md" />
+    <Content Include="Plugin\swiper_433\dist\js\swiper.min.js.map" />
+    <Content Include="Plugin\swiper_433\LICENSE" />
+    <Content Include="Plugin\swiper_433\package-lock.json" />
+    <Content Include="Plugin\swiper_433\package.json" />
+    <Content Include="Plugin\swiper_433\README.md" />
+    <Content Include="Plugin\swiper_433\src\components\a11y\a11y.less" />
+    <Content Include="Plugin\swiper_433\src\components\controller\controller.less" />
+    <Content Include="Plugin\swiper_433\src\components\core\core.less" />
+    <Content Include="Plugin\swiper_433\src\components\effect-coverflow\effect-coverflow.less" />
+    <Content Include="Plugin\swiper_433\src\components\effect-cube\effect-cube.less" />
+    <Content Include="Plugin\swiper_433\src\components\effect-fade\effect-fade.less" />
+    <Content Include="Plugin\swiper_433\src\components\effect-flip\effect-flip.less" />
+    <Content Include="Plugin\swiper_433\src\components\lazy\lazy.less" />
+    <Content Include="Plugin\swiper_433\src\components\navigation\navigation.less" />
+    <Content Include="Plugin\swiper_433\src\components\pagination\pagination.less" />
+    <Content Include="Plugin\swiper_433\src\components\scrollbar\scrollbar.less" />
+    <Content Include="Plugin\swiper_433\src\components\zoom\zoom.less" />
+    <Content Include="Plugin\swiper_433\src\less\mixins.less" />
+    <Content Include="Plugin\swiper_433\src\modules\resize\resize.less" />
+    <Content Include="Plugin\swiper_433\src\swiper.less" />
+    <Content Include="Kit\bootstrap-5.1.3\bootstrap.min.css.map" />
+    <None Include="Properties\PublishProfiles\cfdayu-001-site4 - FTP.pubxml" />
+    <None Include="Properties\PublishProfiles\cfdayu-001-site4 - Web Deploy.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Scripts\jquery-3.3.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.3.1.js" />
+    <Content Include="Scripts\jquery-3.3.1.min.js" />
+    <Content Include="Scripts\jquery-3.3.1.slim.js" />
+    <Content Include="Scripts\jquery-3.3.1.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Login\Index.cshtml" />
+    <Content Include="webfonts\fa-brands-400.eot" />
+    <Content Include="webfonts\fa-brands-400.ttf" />
+    <Content Include="webfonts\fa-brands-400.woff" />
+    <Content Include="webfonts\fa-brands-400.woff2" />
+    <Content Include="webfonts\fa-regular-400.eot" />
+    <Content Include="webfonts\fa-regular-400.ttf" />
+    <Content Include="webfonts\fa-regular-400.woff" />
+    <Content Include="webfonts\fa-regular-400.woff2" />
+    <Content Include="webfonts\fa-solid-900.eot" />
+    <Content Include="webfonts\fa-solid-900.ttf" />
+    <Content Include="webfonts\fa-solid-900.woff" />
+    <Content Include="webfonts\fa-solid-900.woff2" />
+    <Content Include="Views\BE_AboutSetting\Content.cshtml" />
+    <Content Include="Views\BE_AboutSetting\ContentEmbed.cshtml" />
+    <Content Include="Views\BE_AboutSetting\DoctorChronology.cshtml" />
+    <Content Include="Views\BE_AboutSetting\SEO.cshtml" />
+    <Content Include="Views\BE_AllSiteSetting\FooterMenuList.cshtml" />
+    <Content Include="Views\BE_AllSiteSetting\GA_GTM.cshtml" />
+    <Content Include="Views\BE_AllSiteSetting\Link3.cshtml" />
+    <Content Include="Views\BE_AllSiteSetting\Links.cshtml" />
+    <Content Include="Views\BE_AllSiteSetting\Logo.cshtml" />
+    <Content Include="Views\BE_AllSiteSetting\Mail.cshtml" />
+    <Content Include="Views\BE_AllSiteSetting\MainMenuList.cshtml" />
+    <Content Include="Views\BE_AllSiteSetting\PartialHTML.cshtml" />
+    <Content Include="Views\BE_AllSiteSetting\SEO.cshtml" />
+    <Content Include="Views\BE_AllSiteSetting\SocialLink.cshtml" />
+    <Content Include="Views\BE_HomeSetting\Content.cshtml" />
+    <Content Include="Views\BE_HomeSetting\ContentEmbed.cshtml" />
+    <Content Include="Views\BE_HomeSetting\PartialHTML.cshtml" />
+    <Content Include="Views\BE_HomeSetting\SEO.cshtml" />
+    <Content Include="Views\BE_PagePhoto\SamplePage.cshtml" />
+    <Content Include="Views\Dashboard\Index.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_aside-base.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_aside-brand.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_aside-menu.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_content-base.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_dropdown-languages.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_dropdown-my-cart.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_dropdown-notifications.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_dropdown-quick-actions.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_dropdown-search-inline.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_dropdown-user.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_footer-base.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_header-base-mobile.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_header-base.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_header-menu-common.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_header-menu.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_header-topbar.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_layout-chat.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_layout-demo-panel.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_layout-quick-panel.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_layout-scrolltop.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_layout-toolbar.cshtml" />
+    <Content Include="Views\Shared\partials_Admin\_subheader-subheader-v1.cshtml" />
+    <Content Include="Views\Shared\_AboutHTML.cshtml" />
+    <Content Include="Views\Shared\_Article_Aside_Menu_HTML.cshtml" />
+    <Content Include="Views\Shared\_Case_Aside_Menu_HTML.cshtml" />
+    <Content Include="Views\Shared\_Case_Top_Menu_HTML.cshtml" />
+    <Content Include="Views\Shared\_CopyRightHTML.cshtml" />
+    <Content Include="Views\Shared\_dd_DataTable_Form_Modal.cshtml" />
+    <Content Include="Views\Shared\_FootMenu_ServiceHTML.cshtml" />
+    <Content Include="Views\Shared\_LayoutAdmin.cshtml" />
+    <Content Include="Views\Shared\_LayoutNoHeader_Footer.cshtml" />
+    <Content Include="Views\Shared\_MenuMobile_ServiceHTML.cshtml" />
+    <Content Include="Views\Shared\_Menu_ServiceHTML.cshtml" />
+    <Content Include="Views\Menus\List.cshtml" />
+    <Content Include="Views\Menus\ThisFooterMenu.cshtml" />
+    <Content Include="Views\Menus\ThisHeadMenu.cshtml" />
+    <Content Include="Views\Menus\ThisMenu.cshtml" />
+    <Content Include="Views\Menus\ThisMenu4Blog.cshtml" />
+    <Content Include="Views\Menus\ThisMenu4BlogListByType.cshtml" />
+    <Content Include="Views\Menus\ThisMenu4Case.cshtml" />
+    <Content Include="Views\Menus\ThisMenu4CaseListByType.cshtml" />
+    <Content Include="Views\Menus\ThisMenu4Service.cshtml" />
+    <Content Include="Views\Menus\ThisMenu4ServiceListByType.cshtml" />
+    <Content Include="Views\Menus\ThisMenuAside.cshtml" />
+    <Content Include="Views\Roles\RoleFormGroupHTML.cshtml" />
+    <Content Include="Views\Role\List.cshtml" />
+    <Content Include="Views\User\List.cshtml" />
+    <Content Include="Views\BE_Clinic\List.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Images\UploadedFiles\" />
+    <Folder Include="Photos\" />
+    <Folder Include="Views\BE_PartialHTML\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.3.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.3.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>54301</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:54301/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.0\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

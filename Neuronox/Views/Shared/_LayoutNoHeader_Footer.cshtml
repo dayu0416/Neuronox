@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    @RenderSection("PageMeta", required: false)
+    <!-- Stylesheets
+    ============================================= -->
+    <link href="~/CSS/normalize.css" rel="stylesheet" />
+    <link href="~/Plugin/aos/aos.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Noto+Serif+TC&display=swap" rel="stylesheet">
+    <link href="~/CSS/whole.css" rel="stylesheet" />
+    @RenderSection("PageStyle", required: false)
+</head>
+<body>
+
+    <div id="menuCover"></div>
+    <!-- Content
+    ============================================= -->
+    <div id="mainBox">
+        @RenderBody()
+    </div><!--#mainBox end-->
+    <!-- Footer
+    ============================================= -->
+
+
+
+    <!-- External JavaScripts
+    ============================================= -->
+    <script src="~/Scripts/jquery-3.3.1.min.js"></script>
+    <!-- Footer Scripts
+    ============================================= -->
+
+    @RenderSection("PageScript", required: false)
+</body>
+</html>

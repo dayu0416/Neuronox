@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Neuronox.Models.Menu>
+
+@{
+
+    //英文版時，在超鏈結前補上路徑
+    string _lg = ViewBag.lang;
+    string _lgPath = _lg == "en" ? "/en" : "";
+
+                    @*<li>
+                    <a href="javascript:void(0)">美容醫學</a>
+                    <ul class="mb-menu-child">
+                        <li>
+                            <a href="">子選單</a>
+                        </li>
+                        <li>
+                            <a href="">子選單</a>
+                        </li>
+                        <li>
+                            <a href="">子選單</a>
+                        </li>
+                    </ul>
+                    <span class="menu-arrow"><img src="~/images/layout/mb-arrow.svg" alt="" /></span>
+                </li>*@
+
+    foreach (var thisMenu in Model)
+    {
+    @Html.Raw("<li>");
+
+    @Html.Raw("<a href='javascript:void(0)'>" + thisMenu.Name_Text + "</a>");
+
+        @Html.Raw("<ul class='mb-menu-child'>");
+        foreach (var menuItem in thisMenu.Menu1.OrderBy(x => x.Priority).Where(m=> m.IsActive == 1))
+        {
+
+            @Html.Raw("<li><a href='/device/intro-" + menuItem.MenuID + "'>" + menuItem.Name_Text+ "</a></li>");
+        }
+
+        @Html.Raw("</ul><span class='menu-arrow'><img src='/images/layout/mb-arrow.svg'  /></span>");
+    }
+}
+
+

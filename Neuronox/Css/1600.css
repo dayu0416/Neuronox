@@ -1,0 +1,37 @@
+.swiper {
+    height: 2050px !important;
+    /* border: 10px solid rgb(36, 99, 236); */
+  }
+#corner-logo-outline {
+    position: relative;
+    width: 100% !important;
+    margin: 0 auto;
+}
+  #corner-logo {
+    width: 450px 
+  }
+ 
+  /*#corner-logo ::after{
+    content:"1600.css";
+    color:red;
+    font-size:200%;
+    font-weight:bolder;
+  }*/
+
+
+#clinic-area {
+    padding-bottom: 50px !important;
+}
+
+
+
+.slide1 .info-left {
+    left: calc(50% + 500) !important;
+    bottom: 4%;
+}
+
+
+.slide2 .info-right {
+    left: calc(50% + 500) !important;
+    bottom: 4%;
+}

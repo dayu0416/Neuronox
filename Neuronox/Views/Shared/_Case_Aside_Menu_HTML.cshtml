@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Neuronox.Models.Menu>
+
+@{
+
+    //英文版時，在超鏈結前補上路徑
+    string _lg = ViewBag.lang;
+    string _lgPath = _lg == "en" ? "/en" : "";
+
+
+    var _Name_Text = "";
+    foreach (var thisMenu in Model.OrderBy(m => m.Priority))
+    {
+        if (ViewBag.lang == "tw")
+        {
+            if (thisMenu.IsActive != 1) { continue; }
+
+            _Name_Text = thisMenu.Name_Text;
+        }
+        else if (ViewBag.lang == "en")
+        {
+            if (thisMenu.IsActive_en != 1) { continue; }
+
+            _Name_Text = thisMenu.Name_Text_en;
+        }
+
+        @Html.Raw("<li><a class='Level1 fontColorPrincipal' href='javascript:;'>" + _Name_Text + "</a>");
+
+        @Html.Raw("<div class='asideSubMenu liposuction articles'>");
+        foreach (var menuItem in thisMenu.Menu1.Where(m => m.IsActive == 1).OrderBy(x => x.Priority))
+        {
+            if (menuItem.Menu1.Where(m => m.PageContent.FirstOrDefault() != null).Count() > 0)
+            {
+
+                if (ViewBag.lang == "tw")
+                {
+                    if (menuItem.IsActive != 1) { continue; }
+
+                    _Name_Text = menuItem.Name_Text;
+                }
+                else if (ViewBag.lang == "en")
+                {
+                    if (menuItem.IsActive_en != 1) { continue; }
+
+                    _Name_Text = menuItem.Name_Text_en;
+                }
+
+                @Html.Raw("<a class='Level2'href='" + _lgPath + "/case/" + thisMenu.MenuID + "?mid=" + menuItem.MenuID + "'>" + _Name_Text + "</a>");
+            }
+        }
+
+        @Html.Raw("</div>");
+        @Html.Raw("</li>");
+    }
+}
+
+

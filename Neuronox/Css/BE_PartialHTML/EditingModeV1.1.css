@@ -1,0 +1,78 @@
+﻿
+.editing {
+    position: relative !important;
+    cursor: pointer;
+
+    pointer-events:all
+}
+
+div[contenteditable="true"]:focus {
+    outline: 1px dashed #08ebbb;
+    outline-offset: -2px;
+}
+.editing:hover {
+    background-color: rgba(210, 255, 245, 0.50) !important;
+}
+
+.editing .btnSet {
+    display: none;
+    /*position: absolute;*/
+    position: fixed;
+    /*top: -28px;*/
+    right: 0px;
+    font-size: 12px;
+    z-index: 2000;
+}
+
+    .editing .redoHtml {
+        display: none;
+    }
+
+    .editing .btnSet .hint {
+        color: red;
+    }
+
+.editing .btnSet button {
+    background-color: rgba(0, 0, 0, 0.54);
+    border-width: 0;
+    padding: 2px 5px;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 2px;
+    margin-right: 2px;
+}
+
+    .editing .btnSet button:last-child {
+        margin-right: 0;
+    }
+
+
+    .editing .btnSet button.saveBtn {
+        padding: 2px 18px;
+        background-color: rgba(204, 2, 2, 0.85);
+    }
+
+            .editing .btnSet button.saveBtn:hover {
+                background-color: rgba(255, 0, 0, 1);
+            }
+
+    .editing .btnSet button.rebornBtn {
+        display: none;
+        background-color: rgba(255, 216, 0, 0.85);
+        color: navy;
+    }
+
+        .editing .btnSet button.rebornBtn:hover {
+            background-color: rgb(252, 255, 0);
+        }
+
+    .editing .btnSet button.redoBtn {
+        display: none;
+        background-color: rgba(0, 0, 0, 0.54);
+    }
+
+        .editing .btnSet button.redoBtn:hover {
+            background-color: rgba(0, 0, 0, 1);
+        }

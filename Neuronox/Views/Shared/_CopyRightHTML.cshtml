@@ -1,0 +1,12 @@
+﻿@model Neuronox.Models.PartialHTML
+
+<div id="copyright">
+    @if (Model.HTML == null || Model.HTML == "")
+    {
+        @Html.Raw(Model.HTML_Init)
+    }
+    else
+    {
+        @Html.Raw(Model.HTML)
+    }
+</div>

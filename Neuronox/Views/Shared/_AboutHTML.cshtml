@@ -1,0 +1,27 @@
+﻿@model Neuronox.Models.PartialHTML
+
+<div>
+    @if (Model.HTML == null || Model.HTML == "")
+    {
+        if (ViewBag.lang == "tw")
+        {
+            @Html.Raw(Model.HTML_Init)
+        }
+        else
+        {
+            @Html.Raw(Model.HTML_Init_en)
+        }
+    }
+    else
+    {
+        if (ViewBag.lang == "tw")
+        {
+            @Html.Raw(Model.HTML)
+        }
+        else
+        {
+            @Html.Raw(Model.HTML_en)
+        }
+    }
+
+</div>

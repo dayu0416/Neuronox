@@ -1,0 +1,42 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "Welcome";
+}
+
+@* //控制前端 Metronic 的 kt-subheader 區段 (含導覽列Breadcrumbs) *@
+@using Neuronox.ViewModel;
+@{
+    SubheaderAndBreadcrumbs _sab = new SubheaderAndBreadcrumbs();
+    _sab.IsSubheaderHidden = false;
+    _sab.Subheader__title = "";
+    //_sab.Breadcrumbs.Add(new Breadcrumb { Link = "#", LinkText = "關於", IsActive = false });
+    //_sab.Breadcrumbs.Add(new Breadcrumb { Link = "", LinkText = "This Page", IsActive = true });
+    ViewBag.thisSAB = _sab;
+}
+
+
+@section HEAD_PAGE_STYLES{
+    <style>
+        .kt-content {
+            --background-image: url(/images/BE/343_Web_Design_Doodle_Concept.jpg);
+            background-size: cover;
+            background-position: center bottom;
+        }
+
+
+        .kt-portlet__body {
+            background-image: url(/images/BE/343_Web_Design_Doodle_Concept.jpg);
+            background-size: cover;
+            background-position: center bottom;
+            height: 100%
+        }
+    </style>
+}
+
+<div class="kt-portlet kt-portlet--mobile" style="height: 100%;">
+    <div class="kt-portlet__body">
+        <div style="max-width:35%; margin:12% auto 0 auto">
+            <img src="~/images/BE/welcome-text.png" style="width:100%" />
+        </div>
+    </div>
+</div>

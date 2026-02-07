@@ -1,0 +1,153 @@
+﻿@using Neuronox.Models;
+@model IEnumerable<Neuronox.Models.Advisory>
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "重點記錄年表-賴釗毅院長介紹-關於賴院長";
+}
+
+
+@* //控制前端 Metronic 的 kt-subheader 區段 (含導覽列Breadcrumbs) *@
+@using Neuronox.ViewModel;
+@{
+    SubheaderAndBreadcrumbs _sab = new SubheaderAndBreadcrumbs();
+    _sab.IsSubheaderHidden = false;
+    _sab.Subheader__title = "重點記錄年表";
+    _sab.Breadcrumbs.Add(new Breadcrumb { Link = "", LinkText = "關於賴院長", IsActive = false });
+    _sab.Breadcrumbs.Add(new Breadcrumb { Link = "", LinkText = "賴釗毅院長介紹", IsActive = true });
+    ViewBag.thisSAB = _sab;
+}
+
+@section HEAD_PAGE_STYLES{
+    <link href="~/assetsV6/vendors/custom/datatables/datatables.bundle.css" rel="stylesheet" />
+    <link href="~/CSS/ddSmartDatatables3.css" rel="stylesheet" />
+}
+
+@section BOTTOM_Page_Scripts{
+    <script src="~/assetsV6/vendors/custom/datatables/datatables.bundle.js"></script>
+    <script src="~/JS/BE_AboutSetting/DT_Chronology.js"></script>
+}
+
+
+@*@Html.DisplayNameFor(model => model.CreateDT)*@
+<div class="row">
+    <div class="col-xl-12">
+        <div class="kt-portlet kt-portlet--skin-solid kt-bg-dark kt-portlet--tabs kt-margin-b-0">
+            <div class="kt-portlet__head">
+                <div class="kt-portlet__head-label">
+                    <h3 class="kt-portlet__head-title">
+                        重點記錄年表列表
+                    </h3>
+                </div>
+            </div>
+            <div class="kt-portlet__body kt-portlet__body--fit">
+                <div class="tab-content">
+                    <div class="tab-pane active" id="kt_portlet_default" role="tabpanel">
+                        <div class="dd-render-area">
+                            <!--begin: Datatable -->
+                            <table id="DT_Chronology" class="dd_datatables dd-small table table-striped table-hover table-checkable"></table>
+                            <!--end: Datatable -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @*<div class="kt-portlet">
+                <div class="kt-portlet__body kt-portlet__body--fit">
+
+                </div>
+            </div>*@
+    </div>
+</div>
+
+
+<!--Modal-->
+<div class="modal fade" id="dd_modalCreate" tabindex="-1" role="dialog" aria-labelledby="thisModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width:60%;max-width:90%;">
+        <div class="modal-content">
+            <form id="DDForm" method="post" action="/BE_AboutSetting/API_ChronologyCreate">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        新增-重點記錄年表
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="main">
+                        <div class="form-group">
+                            <label class="form-control-label">年份:<span class="kt-font-danger">*</span></label>
+                            <input type="text" name="Year" class="form-control" maxlength="4" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-control-label">內容:<span class="kt-font-danger">*</span></label>
+                            <input type="text" name="Text" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-control-label">內容排序:</label>
+                            <input type="text" name="TextPriority" class="form-control" placeholder="-請填數字-">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-control-label">上線狀態:<span class="kt-font-danger">*</span></label>
+                            <select name="IsOnline" class="form-control">
+                                <option value="1">上線</option>
+                                <option value="0">下線</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">關閉</button>
+                    @*<button type="button" class="btn btn-primary" id="Btn_Send">送出</button>*@
+                    <button type="submit" class="btn btn-primary">新增</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="dd_modalEdit" tabindex="-1" role="dialog" aria-labelledby="thisModalLabel" aria-hidden="true" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="width:60%;max-width:90%;">
+        <div class="modal-content">
+            <form id="DDForm" method="post" action="/BE_AboutSetting/API_ChronologyEdit">
+                @Html.AntiForgeryToken()
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        編輯-重點記錄年表
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="main">
+                        <div class="form-group">
+                            <label class="form-control-label">年份:<span class="kt-font-danger">*</span></label>
+                            <input type="text" name="Year" class="form-control" maxlength="4" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-control-label">內容:<span class="kt-font-danger">*</span></label>
+                            <input type="text" name="Text" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-control-label">內容排序:</label>
+                            <input type="text" name="TextPriority" class="form-control" placeholder="-請填數字-">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-control-label">上線狀態:<span class="kt-font-danger">*</span></label>
+                            <select name="IsOnline" class="form-control">
+                                <option value="1">上線</option>
+                                <option value="0">下線</option>
+                            </select>
+                        </div>
+                        <input type="hidden" name="UID" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">關閉</button>
+                    @*<button type="button" class="btn btn-primary" id="Btn_Send">送出</button>*@
+                    <button type="submit" class="btn btn-primary">儲存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->

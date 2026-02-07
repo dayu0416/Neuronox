@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "outDir": "./built",
+    "allowJs": true,
+    "sourceMap": true,
+    "experimentalDecorators": true
+  },
+  "include": [
+    "./src/**/*.js",
+    "./src/**/*.ts", "../../../../Views/Shared/_LayoutV61.cshtml", "../../../../Controllers/Appointment Controller.cs", "../../../../ViewModel/Ajax.cs", "../../../../JS/BaseData/CRM_AddressDist.js", "../../../../JS/BaseData/CRM_OPTerm.js", "../../../../JS/BaseData/CRM_Channel.js", "../../../../JS/DDSmartDatatables.js", "../../../../Controllers/CRM_eMemberController.cs", "../../../../JS/CRM_eMember/Datatables.js", "../../../../JS/ddSmartDatatables2.js", "../../../../JS/Viewpoint/all.js"
+  ]
+}

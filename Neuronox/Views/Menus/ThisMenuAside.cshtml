@@ -1,0 +1,91 @@
+﻿@model Neuronox.Models.Menu
+@{
+    Layout = null;
+}
+
+@if (Model == null) { return; }
+
+@if (Model.LayerLevel == 0)
+{
+
+    <li class="kt-menu__section kt-menu__section--first">
+        <h4 class="kt-menu__section-text kt-font-accent">
+            @Model.Name_Text
+
+        </h4>
+        <i class="kt-menu__section-icon flaticon-more-v2"></i>
+    </li>
+
+    if (Model.Menu1.Any())
+    {
+        foreach (var menuItem in Model.Menu1.OrderBy(x => x.Priority))
+        {
+            Html.RenderAction("ThisMenuAside", "Menus", new { MenuID = menuItem.MenuID });
+        }
+    }
+}
+else if (Model.LayerLevel >= 1)
+{
+
+    string[] conditions = new string[] { Neuronox.Helpers.HtmlRequestHelper.Controller(), Neuronox.Helpers.HtmlRequestHelper.Action(), Neuronox.Helpers.HtmlRequestHelper.Id() };
+
+
+    string _adj_A_Tag_Href = Model.A_Tag_Href.Replace("{{MenuId}}", Model.MenuID.ToString());
+
+    var _isActiveString = conditions.All(x => _adj_A_Tag_Href.Contains(x)) ? "kt-menu__item--active" : "";
+
+
+    <li class="kt-menu__item  kt-menu__item--submenu @(_isActiveString)" id="asideMenu@(Model.MenuID)" aria-haspopup="true" data-ktmenu-submenu-toggle="hover">
+        <a href="@(Model.Menu1.Where(m => m.GroupName == "backend").Any()? "javascript:;" : _adj_A_Tag_Href)" target="@(Model.A_Tag_Target)" class="kt-menu__link kt-menu__toggle">
+
+            @*@Neuronox.Helpers.HtmlRequestHelper.Controller()
+                @Neuronox.Helpers.HtmlRequestHelper.Action()
+                @Neuronox.Helpers.HtmlRequestHelper.Id()*@
+            @if (Model.LayerLevel == 1)
+            {
+                if (Model.IconClass != null)
+                {
+                    <i class="kt-menu__link-icon @(Model.IconClass)"></i>
+                }
+            }
+            @if (Model.LayerLevel == 2)
+            {
+                <i class="kt-menu__link-bullet kt-menu__link-bullet--dot"><span></span></i>
+            }
+            @if (Model.LayerLevel >= 3)
+            {
+                <i class="kt-menu__link-bullet kt-menu__link-bullet--line"><span></span></i>
+            }
+
+
+            <span class="kt-menu__link-text">@Model.Name_Text</span>
+            @if (Model.Menu1.Where(m => m.GroupName == "backend").Any())
+            {
+                <i class="kt-menu__ver-arrow la la-angle-right"></i>
+
+            }
+        </a>
+
+        @if (Model.Menu1.Where(m => m.GroupName == "backend").Any())
+        {
+            <div class="kt-menu__submenu ">
+                <span class="kt-menu__arrow"></span>
+                <ul class="kt-menu__subnav">
+                    <li class="kt-menu__item  kt-menu__item--parent" aria-haspopup="true">
+                        <span class="kt-menu__link"><span class="kt-menu__link-text">@Model.Name_Text</span></span>
+                    </li>
+                    
+                    @foreach (var menuItem in Model.Menu1.Where(m => m.IsActive == 1).OrderBy(x => x.Priority))
+                    {
+
+                        Html.RenderAction("ThisMenuAside", "Menus", new { MenuID = menuItem.MenuID });
+
+                    }
+
+                </ul>
+            </div>
+
+        }
+    </li>
+
+}

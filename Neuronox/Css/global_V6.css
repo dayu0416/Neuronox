@@ -1,0 +1,132 @@
+﻿
+/*覆寫區*/
+html, body {
+    font-size: 14px;
+    font-weight: normal;
+    font-family: Poppins,Roboto,"Microsoft YaHei UI",NSimSun;
+}
+
+
+
+
+.modal-header .nav-pills {
+    padding: .75rem;
+    margin: -1rem -1rem -1rem 1rem;
+}
+
+.nav-pills.nav-pills-sm .nav-item .nav-link {
+    font-size: 13px;
+    font-family: Poppins,Roboto,NSimSun;
+}
+
+/*header User Bar 的 first letter*/
+.kt-header__topbar .kt-header__topbar-item.kt-header__topbar-item--user .kt-header__topbar-user .kt-badge.kt-badge--unified-success {
+    color: #60cdff;
+    background: rgba(34, 185, 255, 0.2);
+}
+.kt-header__topbar .kt-header__topbar-item.kt-header__topbar-item--user .kt-header__topbar-user .kt-badge.kt-badge--lg {
+    font-size: 1.25rem;
+}
+.kt-header__topbar .kt-header__topbar-item.kt-header__topbar-item--user .kt-header__topbar-user .kt-badge.kt-badge--username {
+    height: 40px;
+    width: 40px;
+}
+.kt-header__topbar .kt-header__topbar-item .kt-header__topbar-icon i {
+    font-size: 22px;
+}
+
+
+@media (min-width: 1025px) {
+    .kt-header-menu .kt-menu__nav > .kt-menu__item > .kt-menu__link .kt-menu__link-icon {
+        font-size: 23px;
+    }
+
+    .kt-header-menu .kt-menu__nav > .kt-menu__item .kt-menu__submenu > .kt-menu__subnav .kt-menu__content .kt-menu__heading > .kt-menu__link-text {
+        color: #4bb5e6;
+        font-size: 15px;
+    }
+
+    .kt-header-menu .kt-menu__nav > .kt-menu__item .kt-menu__submenu > .kt-menu__subnav .kt-menu__content .kt-menu__inner > .kt-menu__item > .kt-menu__link .kt-menu__link-icon {
+        font-size: 21px;
+    }
+
+    .kt-subheader .kt-subheader__main .kt-subheader__title {
+        font-size: 12px;
+        color: #787882;
+        font-family: Roboto,NSimSun;
+    }
+
+    .kt-subheader .kt-subheader__main .kt-subheader__breadcrumbs .kt-subheader__breadcrumbs-link {
+        font-size: 12px;
+        font-weight: 400;
+        font-family: Roboto,NSimSun;
+    }
+
+    .kt-notification .kt-notification__item:after {
+        content: "";
+    }
+
+    .e-submenu-heading {
+        padding: .9rem 30px !important;
+        background-color: #787882;
+        color: white;
+    }
+
+    .kt-header-menu .kt-menu__nav > .kt-menu__item .kt-menu__inner > .kt-menu__item .kt-menu__link .kt-menu__link-icon, .kt-header-menu .kt-menu__nav > .kt-menu__item .kt-menu__subnav > .kt-menu__item .kt-menu__link .kt-menu__link-icon, .kt-header-menu .kt-menu__nav > .kt-menu__item .kt-menu__inner > .kt-menu__item .kt-menu__link .kt-menu__link-text, .kt-header-menu .kt-menu__nav > .kt-menu__item .kt-menu__subnav > .kt-menu__item .kt-menu__link .kt-menu__link-text {
+        color: #676c7b;
+    }
+
+
+    .e-submenu-subheading {
+        color: #4bb5e6 !important;
+    }
+
+    .kt-badge.kt-badge--metal {
+        background-color: #c4c5d6;
+        color: #fff;
+    }
+
+    .kt-badge.kt-badge--accent {
+        background-color: #4bb5e6;
+        color: #fff;
+    }
+
+    .kt-menu__section-text.kt-font-accent {
+        color: #bfbfbf !important;
+        font-family: Nsinsum;
+    }
+
+
+    .kt-header-menu .kt-menu__nav > .kt-menu__item .kt-menu__submenu > .kt-menu__subnav > .kt-menu__item {
+        padding-bottom: 10px;
+    }
+
+    a, a:hover, a:active, a:visited, a:focus {
+        color: white;
+    }
+
+    .user-form__label {
+        width: 55px;
+        line-height: 55px;
+    }
+
+
+
+    .kt-aside-menu .kt-menu__nav > .kt-menu__item > .kt-menu__link .kt-menu__link-icon {
+        font-size: 25px;
+    }
+
+
+
+    button, input {
+        overflow: visible;
+    }
+
+    .kt-form .form-control {
+        font-family: Roboto,"Microsoft YaHei UI";
+    }
+    .kt-form .text-muted {
+        color: #be86f5 !important;
+        font-family: Roboto,NSimSun;
+        font-size: 12px;
+    }

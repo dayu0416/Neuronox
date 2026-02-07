@@ -1,0 +1,66 @@
+﻿
+.editing {
+    position: relative;
+    cursor: pointer;
+    Z-INDEX: 100;
+}
+
+    .editing:hover {
+        background-color: rgba(255, 249, 198, 0.5) !important;
+    }
+
+    .editing .btnSet {
+        display: none;
+        position: absolute;
+        top: 0;
+        right: 0px;
+        font-size: 12px;
+        z-index: 2000;
+    }
+
+    .editing .redoHtml {
+        display: none;
+    }
+
+    .editing .btnSet .hint {
+        color: red;
+    }
+
+    .editing .btnSet button {
+        border-width: 0;
+        padding: 5px 5px;
+        background-color: rgba(13, 13, 13, 0.65);
+        color: white;
+        font-size: 12px;
+        cursor: pointer;
+        border-radius: 3px;
+        margin-right: 3px;
+    }
+
+        .editing .btnSet button:hover {
+            background-color: rgba(0, 0, 0, 1);
+        }
+
+        .editing .btnSet button:last-child {
+            margin-right: 0;
+        }
+
+        .editing .btnSet button.saveBtn {
+            padding: 5px 13px;
+            font-size: 13px;
+            background-color: rgba(204, 2, 2, 0.75);
+        }
+
+            .editing .btnSet button.saveBtn:hover {
+                background-color: rgba(255, 0, 0, 1);
+            }
+
+        .editing .btnSet button.rebornBtn {
+            padding: 5px 5px;
+            background-color: rgba(255, 216, 0, 0.75);
+            color: navy;
+        }
+
+            .editing .btnSet button.rebornBtn:hover {
+                background-color: rgb(252, 255, 0);
+            }

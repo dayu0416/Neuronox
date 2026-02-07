@@ -1,0 +1,87 @@
+﻿
+@model Neuronox.Models.PartialHTML
+@{
+    /**/
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = @Model.Remark;
+}
+
+
+@* //控制前端 Metronic 的 kt-subheader 區段 (含導覽列Breadcrumbs) *@
+@using Neuronox.ViewModel;
+@{
+    SubheaderAndBreadcrumbs _sab = new SubheaderAndBreadcrumbs();
+    _sab.IsSubheaderHidden = false;
+    _sab.Subheader__title = "內容編輯";
+    _sab.Breadcrumbs.Add(new Breadcrumb { Link = "#", LinkText = "首頁", IsActive = false });
+    //_sab.Breadcrumbs.Add(new Breadcrumb { Link = "", LinkText = "This Page", IsActive = true });
+    ViewBag.thisSAB = _sab;
+}
+
+@section HEAD_PAGE_STYLES{
+
+}
+
+@section BOTTOM_Page_Scripts{
+    
+    <script src="https://cdn.tiny.cloud/1/v75dyomn5nzj9ekp3shpoc7168mt5gc901mi0low0pnkv65v/tinymce/5/tinymce.min.js" referrerpolicy="origin"/></script>
+
+    <script>
+        @if (Model.ContentCss == null)
+        {
+            <text> var _myContent_css = null;</text>
+        }
+        else {
+            <text> var _myContent_css = @Html.Raw(Model.ContentCss);</text>
+        }
+
+    </script>
+    <script src="~/JS/BE_AllSiteSetting/PartialHTML.js"></script>
+}
+
+<!--Portlet-->
+<div class="kt-portlet">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <h3 class="kt-portlet__head-title">
+                @Model.Remark
+            </h3>
+        </div>
+        <div class="kt-portlet__head-toolbar">
+            <ul class="nav nav-pills nav-pills" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" data-toggle="tab" href="#kt_tabs_1_1" role="tab" aria-selected="true">
+                        <i class="fa fa-language"></i> 正體中文(預設)
+                    </a>
+                </li>
+                <li class="nav-item d-none">
+                    <a class="nav-link" data-toggle="tab" href="#kt_tabs_1_2" role="tab" aria-selected="false">
+                        <i class="fa fa-language"></i> 英文版
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <!--Form-->
+    <form id="eForm" class="kt-form">
+        <input type="hidden" name="UID" value="@(Model.UID)" />
+        <div class="kt-portlet__body">
+            <div class="tab-content">
+                <div class="tab-pane active" id="kt_tabs_1_1" role="tabpanel">
+                    <textarea class="kt-tinymce tox-target" name="HTML">@Model.HTML</textarea>
+                </div>
+                <div class="tab-pane" id="kt_tabs_1_2" role="tabpanel">
+                    <textarea class="kt-tinymce tox-target" name="HTML_en">@Model.HTML_en</textarea>
+                </div>
+            </div>
+        </div>
+        <div class="kt-portlet__foot">
+            <button type="submit" class="btn btn-success btn-wide">送出</button>
+            <button type="reset" class="btn btn-secondary">重設</button>
+        </div>
+
+    </form>
+    <!--end::Form-->
+</div>
+<!--end::Portlet-->

@@ -1,0 +1,303 @@
+.swiper {
+    height: 925px !important;
+}
+
+#corner-logo-outline {
+    width: auto;
+    margin: 0 auto;
+}
+#corner-logo {
+  width: 48%;
+}
+
+/* #corner-logo ::after{
+    content:"手機版(600.css)";
+    color:red;
+    font-size:200%;
+    font-weight:bolder;
+}
+ */
+
+.swiper-slide.slide1 {
+  background-image: url(../Images/slide1_m.jpg) !important;
+}
+
+.slide1 .slogn {
+  position: absolute;
+  width: 33%;
+  top: 8%;
+  left: auto !important;
+  right: 5%;
+}
+
+.swiper-slide.slide2 {
+  background-image: url(../Images/slide2_m.jpg) !important;
+}
+
+.slide1 .info-left,
+.slide2 .info-right {
+  display: none;
+}
+
+.slide2 .slogn {
+  position: absolute;
+  width: 30%;
+  top: 14%;
+  left: 11%;
+}
+
+#bn-bottom-deco {
+    height: 35px !important;
+    margin-top: 20px !important;
+}
+    #bn-bottom-deco li {
+        float: left;
+        background-color: #DCDCE4 !important;
+        padding: 0;
+        margin: 0;
+        list-style-type: none;
+        height: 35px;
+    }
+#bn-bottom-deco .left-deco {
+  width: 20%;
+}
+
+#bn-bottom-deco .right-deco {
+  width: 80%;
+}
+
+#m-info {
+    display: block;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+    text-align: center;
+    /* Permalink - use to edit and share this gradient: https://colorzilla.com/gradient-editor/#ed7037+0,d9461a+100 */
+    background: #DCDCE4; /* Old browsers */
+    background: -moz-linear-gradient(top, #DCDCE4 0%, #DCDCE4 100%); /* FF3.6-15 */
+    background: -webkit-linear-gradient(top, #DCDCE4 0%, #DCDCE4 100%); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(to bottom, #DCDCE4 0%, #DCDCE4 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#DCDCE4', endColorstr='#DCDCE4',GradientType=0 ); /* IE6-9 */
+}
+
+#m-info .title_DNA {
+  position: relative;
+}
+
+#m-info .hyper_text {
+  color: white;
+  text-align: left;
+  text-shadow: 2px 2px 3px rgb(65, 65, 65);
+  line-height: 2em;
+  font-size: 17px;
+  font-weight: 300;
+  padding: 1.8rem 2rem 2.5rem 2.5rem;
+  letter-spacing: 1px;
+  font-family: "Noto Sans TC", sans-serif;
+}
+
+#m-info .title_DNA img {
+  width: 80%;
+}
+
+#clinic-area {
+    min-height: 1150px;
+    background-image: url("../Images/mobile-clinic-bg.jpg") !important;
+    background-size: contain !important;
+    background-position: bottom center !important;
+    background-repeat: no-repeat;
+    border-right: 1px solid white !important;
+    border-left: 1px solid white !important;
+    /*border: 1px solid white;
+    border-bottom: 1px solid #DCDCE4 !important;*/
+}
+#pc-model {
+  display: none;
+}
+
+/* 認證診所 */
+#clinic-area h1 {
+  font-size: 28px;
+}
+#clinic-area .hr {
+  width: 60px;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* 認證診所 - 下方文字 */
+#clinic-area .text01 {
+  font-size: 16px;
+  margin: 1rem auto 1.5rem auto;
+}
+/* 認證診所 - 表單 */
+#clinic-area .formArea {
+  width: 100%;
+}
+.formArea ul li:first-child {
+  float: none;
+  margin: 0 auto 1rem auto;
+  padding: 0;
+  width: 80%;
+}
+
+.formArea ul li:last-child {
+    float: none;
+    margin: 0 auto 1rem auto;
+    padding: 0;
+    width: 80%;
+}
+.formArea ul li:first-child select {
+  background: url("../Images/arrow-down.gif") 94% no-repeat #f5f5f5;
+}
+
+
+#searchText {
+    width: calc(100% - 35px) !important;
+}
+#searchBtnDiv {
+  right: 1.5%;
+}
+#searchBtnDiv input {
+  width: 50px;
+  height: 38px;
+}
+
+#clinic-area .formArea {
+  margin: 2.5rem auto 1.5rem auto !important;
+}
+/* 全區、北部、中部、南部 分類 */
+ul.area4 {
+  font-size: 125%;
+  margin: 1rem auto 2rem auto;
+  width: 80%;
+}
+ul.area4 li:first-child {
+  display: none;
+}
+ul.area4 li {
+  display: block;
+  float: left;
+  width: 33.33%;
+}
+
+.eachArea {
+  border-radius: 20px;
+  height: 38px;
+  line-height: 38px;
+  text-align: center;
+  font-size: 19px;
+  font-family: "Noto Sans TC", sans-serif;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.eachArea.a2,
+.eachArea.a3,
+.eachArea.a4 {
+  margin-left: 0px;
+}
+
+.eachArea.a3,
+.eachArea.a4 {
+  margin-left: 10px;
+}
+
+/* 診所列表 */
+#clinic-list {
+    width: 75% !important;
+    padding: .5rem 0 0 0;
+    height: 600px;
+    overflow: auto;
+}
+    #clinic-list dl .ccertified,
+    #clinic-list dl .cname,
+    #clinic-list dl .ctel,
+    #clinic-list dl .caddr {
+        float: NONE;
+    }
+
+    #clinic-list dl .ccertified {
+        float: right;
+        padding-right: 30px;
+        padding-top: 10px;
+    }
+
+#clinic-list dl {
+  height: auto !important;
+  line-height: normal !important;
+  border-bottom: 1px solid #c4c4c4;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+#clinic-list dl:last-child {
+  border-bottom: 0 solid #888787;
+}
+
+
+    #clinic-list dl .ccertified {
+        padding: 0;
+        line-height: 1.8rem;
+        width: 10%;
+    }
+
+    #clinic-list dl .cname {
+        padding: 0;
+        line-height: 1.8rem;
+        width: 30%;
+    }
+
+    #clinic-list dl .ctel {
+        padding: 0;
+        line-height: 1.8rem;
+        width: 20%;
+    }
+
+    #clinic-list dl .caddr {
+        padding: 0;
+        line-height: 1.8rem;
+        width: 40%;
+    }
+#clinic-list dl .cname span {
+  font-size: 18px;
+  padding-left: 0 !important;
+}
+#clinic-list dl .caddr span {
+  padding-left: 0 !important;
+}
+#clinic-list dl .cname {
+  width: auto;
+  color: #333333;
+}
+    #clinic-list dl .ctel {
+        width: auto;
+        text-decoration: none !important;
+        color: #777777 !important;
+        pointer-events: none !important;
+        cursor: default !important;
+    }
+#clinic-list dl .caddr {
+  width: auto;
+}
+#clinic-list dl {
+  clear: both;
+}
+
+
+
+#bottom-bn-area {
+    width: 85% !important;
+    margin: 1rem auto 300px auto;
+}
+
+    #bottom-bn-area img.pc {
+        display: none !important
+    }
+
+    #bottom-bn-area img.MB {
+        display: block !important
+    }
+
+footer {
+  min-width: 100%;
+}

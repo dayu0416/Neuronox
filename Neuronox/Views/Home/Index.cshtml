@@ -1,0 +1,404 @@
+﻿@using Newtonsoft.Json;
+@model IEnumerable<Neuronox.Models.Clinic>
+
+@{
+    Layout = null;
+}
+
+@{
+    Html.RenderAction("SiteSetting", "_Layout", new { lang = "tw" });
+    var AllSiteSetting = TempData["SiteSetting"] as Neuronox.Models.SiteSetting;
+}
+
+<!DOCTYPE html>
+<html lang="zh-tw">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+    <meta name="format-detection" content="telephone=no" />
+    <!--begin::Page HeadMeta by Backend-->
+    @Html.Raw(ViewBag.HeadMeta)
+    <!--end::Page HeadMeta by Backend-->
+    <!-- Link Swiper's CSS -->
+    <link rel="stylesheet" href="~/Css/reset.min.css" />
+    <link rel="stylesheet" href="~/Css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="~/Css/all.css?@(DateTime.Now.ToString("hhmmss"))" />
+    <style>
+        @@import url(/Css/1600.css?@(DateTime.Now.ToString("hhmmss"))) screen and (max-width: 1600px);
+        @@import url(/Css/1410.css?@(DateTime.Now.ToString("hhmmss"))) screen and (max-width: 1410px);
+        @@import url(/Css/1150.css?@(DateTime.Now.ToString("hhmmss"))) screen and (max-width: 1150px);
+        @@import url(/Css/600.css?@(DateTime.Now.ToString("hhmmss"))) screen and (max-width: 600px);
+    </style>
+
+    <!--begin::Page HeadEndCSS by Backend-->
+    @Html.Raw(ViewBag.Page_HeadEndCSS)
+    <!--end::Page HeadEndCSS by Backend-->
+    <!--begin::Page HeadEndJS by Backend-->
+    @Html.Raw(ViewBag.Page_HeadEndJS)
+    <!--end::Page HeadEndJS by Backend-->
+</head>
+
+<body>
+    <div id="corner-logo-outline">
+        <div id="corner-logo">
+            <div>
+                <img src="~/Images/logo.png" alt="奇蹟肉毒" />
+            </div>
+        </div>
+    </div>
+    <!-- Swiper -->
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide slide1">
+                <div class="slogn">
+                    <img src="~/Images/slogn.png" style="width: 100%; display:none" />
+                </div>
+                <div class="info-left">
+                    <div class="title_DNA">
+                        <img src="~/Images/title_DNA.png" style="width: 70%" />
+                    </div>
+                    <div class="hyper_text">
+                        @Html.Raw(ViewBag.PartialHTML_1)
+                    </div>
+                    <div class="feature3">
+                        <img src="~/Images/feature3_pc.png" alt="高純度 高效力 高安全性" style="width:90%">
+                    </div>
+                </div>
+            </div>
+
+            <div class="swiper-slide slide2">
+                <div class="slogn">
+                    <img src="~/Images/slogn.png" style="width: 100%; display: none" />
+                </div>
+                <div class="info-right">
+                    <div class="title_DNA">
+                        <img src="~/Images/title_DNA.png" style="width: 70%" />
+                    </div>
+                    <div class="hyper_text">
+                        @Html.Raw(ViewBag.PartialHTML_1)
+                    </div>
+                    <div class="feature3">
+                        <img src="~/Images/feature3_pc.png" alt="高純度 高效力 高安全性" style="width:90%">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BN下方裝飾 -->
+    <ul id="bn-bottom-deco">
+        <li class="left-deco">&nbsp;</li>
+        <li class="right-deco">&nbsp;</li>
+    </ul>
+    <div id="m-info">
+        <div class="title_DNA">
+            <img src="~/Images/title_DNA.png" />
+        </div>
+        <div class="hyper_text">
+            @Html.Raw(ViewBag.PartialHTML_1)
+        </div>
+        <div class="feature3">
+            <img src="~/Images/feature3_mobile.png" alt="高純度 高效力 高安全性" style="width:80%">
+        </div>
+    </div>
+
+    <!-- 列表區 -->
+    <div id="clinic-area">
+        <h1>認證診所</h1>
+        <div class="hr">&nbsp;</div>
+        <p class="text01">原廠認證診所，100%使用原廠正貨，安心有保障。</p>
+        <div class="formArea">
+            <form>
+                <ul>
+                    <li>
+                        <select name="searchCity" id="searchCity" required="required" onchange="this.form.submit()">
+                            <option value="all">--選擇縣市--</option>
+                            @*<option value="all">所有縣市</option>*@
+                            @{
+                                var cc = (IEnumerable<Neuronox.Models.Clinic>)ViewBag.LocationList;
+                            }
+                            @foreach (var item in cc.Select(m => m.Location.Trim()).Distinct())
+                            {
+                                <option value="@item" @(item == ViewBag.searchCity ? "selected" : "")>@item</option>
+                            }
+                            @*<option value="臺北市">臺北市</option>*@
+                        </select>
+                    </li>
+                    <li>
+                        <input type="text" placeholder="請輸入關鍵字查詢"
+                               name="searchText" id="searchText"
+                               oninvalid="this.setCustomValidity('請輸入診所名或地址')" oninput="this.setCustomValidity('')" required="required"
+                               value="@(ViewBag.searchText)" />
+                        <div id="searchBtnDiv">
+                            <input type="submit" value="" />
+                        </div>
+                    </li>
+                </ul>
+            </form>
+        </div>
+        <div class="clean"></div>
+        <ul class="area4">
+            <li>
+                <div class="eachArea a1" data-area-name="全區">全區</div>
+            </li>
+            <li>
+                <div class="eachArea a2" data-area-name="北部">北部</div>
+            </li>
+            <li>
+                <div class="eachArea a3" data-area-name="中部">中部</div>
+            </li>
+            <li>
+                <div class="eachArea a4" data-area-name="南部">南部</div>
+            </li>
+        </ul>
+        <div class="clean"></div>
+        <div id="clinic-list">
+
+            @if (Model.ToList().Count == 0)
+            {
+                <dl>
+                    <dt style="text-align:center;color: #e85501;font-size: 120%;"><span>-- 無相關資料 --</span></dt>
+                </dl>
+            }
+
+            @foreach (var item in Model.OrderBy(r => Guid.NewGuid()).Take(10))
+            {
+                <dl>
+                    <dd class="ccertified">@Html.Raw(item.IsCertified == 1 ? "<img src='/Images/certificate.png' />" : "&nbsp;")</dd>
+                    @if (item.Link_Web != null)
+                    {
+                        <dt class="cname"><span><a href="@item.Link_Web" target="_blank">@item.ClinicName</a></span></dt>
+                    }
+                    else
+                    {
+                        <dt class="cname"><span>@item.ClinicName</span></dt>
+                    }
+                    <dd class="ctel"><author>@item.Tel</author></dd>
+                    @*<dd class="ctel"><span><a href="tel:@item.Tel">@item.Tel</a></span></dd>*@
+                    <dd class="caddr"><span>@item.Address</span></dd>
+                </dl>
+            }
+
+        </div>
+        <div class="clean"></div>
+
+        <!-- 下方 BN -->
+        <div id="bottom-bn-area">
+            <img class="pc" src="~/Images/BottomBN_PC_20250516.jpg" alt="正貨驗證三步驟" />
+            <img class="MB" src="~/Images/BottomBN_M_20250516.jpg" alt="正貨驗證三步驟" />
+        </div>
+
+        <div class="clean"></div>
+        <div id="pc-model">
+            @*<img src="~/Images/model.png" />*@
+        </div>
+        <div class="clean"></div>
+    </div>
+
+    <!-- Footer ============================================= -->
+    @{Html.RenderAction("CopyRightHTML", "_Layout");}
+    @*<footer>
+            <div>Copyrights &copy; 2022 Neuronox All right reserved.</div>
+        </footer>*@
+
+    <script src="~/Js/jquery-3.6.0.min.js"></script>
+
+    <!-- Swiper JS -->
+    <script src="~/Js/swiper-bundle.min.js"></script>
+
+    <!-- Initialize Swiper -->
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+        });
+
+
+        var renderEachClinicHtml = function (item) {
+            var _html = "";
+            var _cc = "";
+
+            _cc = "";
+
+            if (item.IsCertified == 1) {
+                _cc = '<dd class="ccertified"><img src="/Images/certificate.png" /></dd>';
+            } else {
+                _cc = '<dd class="ccertified">&nbsp;</dd>';
+            }
+            
+
+            if (item.Link_Web != null) {
+                _html = `
+                <dl>` + _cc + `
+                <dt class="cname"><span><a href="${item.Link_Web}" target="_blank">${item.ClinicName}</a></span></dt>
+                <dd class="ctel"><author>${item.Tel}</author></dd> 
+                <dd class="caddr"><span>${item.Address}</span></dd>
+                </dl>
+                `;
+
+            } else {
+                _html = `
+                <dl>` + _cc + `
+                <dt class="cname"><span>${item.ClinicName}</span></dt>
+                <dd class="ctel"><author>${item.Tel}</author></dd> 
+                <dd class="caddr"><span>${item.Address}</span></dd>
+                </dl>
+                `;
+
+            }
+
+            return _html;
+        }
+        var eventsAll = @Html.Raw(JsonConvert.SerializeObject(Model.OrderBy(r => Guid.NewGuid())));
+
+        var eventsN = @Html.Raw(JsonConvert.SerializeObject(Model.OrderBy(r => Guid.NewGuid()).Where(m=>m.Division==1)));
+
+        var eventsM = @Html.Raw(JsonConvert.SerializeObject(Model.OrderBy(r => Guid.NewGuid()).Where(m => m.Division == 2)));
+
+        var eventsS = @Html.Raw(JsonConvert.SerializeObject(Model.OrderBy(r => Guid.NewGuid()).Where(m=>m.Division==3)));
+
+        var _clinicsHTML = "";
+
+        $(function () {
+
+
+
+            let searchModel = false;
+                @if (!string.IsNullOrEmpty(ViewBag.searchCity)) {
+                        <text>searchModel = true;</text>
+                    }
+
+                @if (!string.IsNullOrEmpty(ViewBag.area)) {
+                        <text>searchModel = true;</text>
+                    }
+
+            $(".eachArea").on("click", function (event) {
+
+                $('#clinic-list').html('');
+                _clinicsHTML = "";
+
+                $(".eachArea.active").removeClass("active");
+                $(this).addClass("active");
+
+                var _division = $(this).data("area-name");
+
+                if (searchModel) {
+                    location.href = "?area=" + _division;
+                    return;
+                }
+
+
+
+                if (_division == '全區') {
+                    eventsAll.forEach(function (item) {
+                        _clinicsHTML = _clinicsHTML + renderEachClinicHtml(item);
+                    });
+                }
+
+                if (_division == '北部') {
+                    eventsN.forEach(function (item) {
+                        _clinicsHTML = _clinicsHTML + renderEachClinicHtml(item);
+                    });
+                }
+                if (_division == '中部') {
+                    eventsM.forEach(function (item) {
+                        _clinicsHTML = _clinicsHTML + renderEachClinicHtml(item);
+                    });
+                }
+                if (_division == '南部') {
+                    eventsS.forEach(function (item) {
+                        _clinicsHTML = _clinicsHTML + renderEachClinicHtml(item);
+                    });
+                }
+
+                $('#clinic-list').html(_clinicsHTML);
+
+
+            });
+
+
+            //$("#searchText").on("input", function () {
+            //    $("#searchCity").val("all");
+            //});
+
+
+        });
+    </script>
+
+
+
+    @if (!string.IsNullOrEmpty(ViewBag.searchCity) || !string.IsNullOrEmpty(ViewBag.area))
+    {
+        <script>
+
+            $(function () {
+                $('html, body').animate({
+                    scrollTop: $("#clinic-area").offset().top
+                }, 0);
+            });
+
+
+
+        </script>
+    }
+
+    @if (!string.IsNullOrEmpty(ViewBag.area))
+    {
+        <script>
+
+                $('#clinic-list').html('');
+
+        $(function () {
+            var _division = "@ViewBag.area";
+
+
+            if (_division == '全區') {
+
+
+                $('.a1').addClass("active");
+                eventsAll.forEach(function (item) {
+                    _clinicsHTML = _clinicsHTML + renderEachClinicHtml(item);
+                });
+            }
+
+            if (_division == '北部') {
+                $('.a2').addClass("active");
+                eventsN.forEach(function (item) {
+                    _clinicsHTML = _clinicsHTML + renderEachClinicHtml(item);
+                });
+            }
+            if (_division == '中部') {
+                $('.a3').addClass("active");
+                eventsM.forEach(function (item) {
+                    _clinicsHTML = _clinicsHTML + renderEachClinicHtml(item);
+                });
+            }
+            if (_division == '南部') {
+                $('.a4').addClass("active");
+                eventsS.forEach(function (item) {
+                    _clinicsHTML = _clinicsHTML + renderEachClinicHtml(item);
+                });
+            }
+
+            $('#clinic-list').html(_clinicsHTML);
+        });
+
+
+        </script>
+    }
+
+    <!--begin::Page BodyEndJS by Backend-->
+    @Html.Raw(ViewBag.Page_BodyEndJS)
+    <!--end::Page BodyEndJS by Backend-->
+    <!--Global Tracking Code_GA by Backend-->
+    @Html.Raw(AllSiteSetting.Code_GA)
+    <!--Global Tracking Code_GTM by Backend-->
+    @Html.Raw(AllSiteSetting.Code_GTM)
+    <!--Global Tracking Code_Other by Backend-->
+    @Html.Raw(AllSiteSetting.Code_Other)
+</body>
+</html>

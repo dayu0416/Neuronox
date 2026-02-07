@@ -1,0 +1,179 @@
+﻿@model IEnumerable<Neuronox.Models.Menu>
+
+
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "選單設定";
+}
+
+
+@* //控制前端 Metronic 的 kt-subheader 區段 (含導覽列Breadcrumbs) *@
+@using Neuronox.ViewModel;
+@{
+    SubheaderAndBreadcrumbs _sab = new SubheaderAndBreadcrumbs();
+    _sab.IsSubheaderHidden = false;
+    _sab.Subheader__title = "後台選單";
+    _sab.Breadcrumbs.Add(new Breadcrumb { Link = "#", LinkText = "總管理員功能", IsActive = false });
+    //_sab.Breadcrumbs.Add(new Breadcrumb { Link = "", LinkText = "This Page", IsActive = true });
+    ViewBag.thisSAB = _sab;
+}
+
+@section HEAD_PAGE_STYLES{
+    <link href="~/CSS/Menus/List.css" rel="stylesheet" />
+}
+
+@section BOTTOM_Page_Scripts{
+    <script src="~/JS/Sortable.min.js"></script>
+    <script src="~/JS/Menus/List.js"></script>
+}
+
+<div class="kt-portlet kt-portlet--tabs">
+    <div class="kt-portlet__body">
+        <div class="list-group col nested-sortable" id="backendRoot">
+            @foreach (var item in Model.Where(m => m.GroupName == "backend"))
+            {
+                Html.RenderAction("ThisMenu", new { MenuID = item.MenuID });
+                @*@Html.Action("ThisMenu", new { MenuID = item.MenuID })*@
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
+<!--Modal-->
+<div class="modal fade" id="menu_modal" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <span class="InsertMode">新增「<big class="kt-font-danger"></big>」的子層選單</span>
+                    <span class="EditMode">您正在編輯「<big class="kt-font-danger"></big>」選單</span>
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" class="la la-remove"></span>
+                </button>
+            </div>
+            <form name="menuForm" id="menuForm" class="kt-form kt-form--fit kt-form--label-right">
+                <input type="hidden" name="InsertOrEdit" id="InsertOrEdit" />
+                <input type="hidden" name="MenuID" id="MenuID" />
+                <input type="hidden" name="PMenuID" id="PMenuID" />
+                <input type="hidden" name="GroupName" id="GroupName" />
+                <input type="hidden" name="LayerLevel" id="LayerLevel" />
+                <div class="modal-body">
+                    <div class="form-group row kt-margin-t-20">
+                        <label class="col-form-label col-lg-3 col-sm-12">選單文字<span class="kt-font-danger">*</span></label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                            <input type="text" name="Name_Text" id="Name_Text" class="form-control" placeholder="" required />
+                        </div>
+                    </div>
+                    <div class="form-group row kt-margin-t-20">
+                        <label class="col-form-label col-lg-3 col-sm-12">選單文字(HTML)</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                            <div class="input-group date">
+                                <input type="text" name="Name_HTML" id="Name_HTML" class="form-control" placeholder="" />
+                                @*<div class="input-group-append">
+                                        <span class="input-group-text">
+                                            <i class="la la-calendar"></i>
+                                        </span>
+                                    </div>*@
+                            </div>
+                            <span class="form-text text-muted">將以此設定值做為優先顯示</span>
+                        </div>
+                    </div>
+                    <div class="form-group row kt-margin-t-20">
+                        <label class="col-form-label col-lg-3 col-sm-12">選單鏈結<span class="kt-font-danger">*</span></label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                            <div class="input-group">
+                                <input type="text" name="A_Tag_Href" id="A_Tag_Href" class="form-control" placeholder="" required />
+                                @*<div class="input-group-append">
+                                        <span class="input-group-text">
+                                            <i class="la la-calendar"></i>
+                                        </span>
+                                    </div>*@
+                            </div>
+                            <span class="form-text text-muted">完整的 url 或相對鏈結, 如：/Controller/Action</span>
+                        </div>
+                    </div>
+                    <div class="form-group row kt-margin-t-20">
+                        <label class="col-form-label col-lg-3 col-sm-12">視窗目標(target)</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                            <div class="input-group">
+                                <input type="text" name="A_Tag_Target" id="A_Tag_Target" class="form-control" placeholder="" />
+                                @*<div class="input-group-append">
+                                        <span class="input-group-text">
+                                            <i class="la la-calendar"></i>
+                                        </span>
+                                    </div>*@
+                            </div>
+                            <span class="form-text text-muted">開啟視窗的方式，預設為空白（原視窗開啟），新視窗者開始請填「_blank」</span>
+                        </div>
+                    </div>
+                    <div class="form-group row kt-margin-t-20">
+                        <label class="col-form-label col-lg-3 col-sm-12">前置圖示之 Class</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                            <div class="input-group">
+                                <input type="text" name="IconClass" id="IconClass" class="form-control" placeholder="" />
+                                @*<div class="input-group-append">
+                                        <span class="input-group-text">
+                                            <i class="la la-calendar"></i>
+                                        </span>
+                                    </div>*@
+                            </div>
+                            <span class="form-text text-muted">可設定 icon class 的組合，如：la la-open。<a href="https://preview.keenthemes.com/metronic/demo12/features/icons/lineawesome.html" target="_blank" class="kt-font-danger">demo page</a></span>
+                        </div>
+                    </div>
+                    <div class="form-group row kt-margin-t-20">
+                        <label class="col-form-label col-lg-3 col-sm-12">使用狀態</label>
+                        <div class="col-lg-9 col-md-9 col-sm-12">
+                            <div class="kt-radio-inline">
+                                <label class="kt-radio kt-radio--bold kt-radio--success">
+                                    <input type="radio" name="IsActive" value="1" required> 使用中
+                                    <span></span>
+                                </label>
+                                <label class="kt-radio kt-radio--bold">
+                                    <input type="radio" name="IsActive" value="0"> 不使用 (下架隱藏)
+                                    <span></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-brand btn-widest">送出</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->
+<!--Modal-->
+<div class="modal fade" id="roleSettingModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg  modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">
+                    設定此選單:
+                    <big class="kt-font-danger"></big> 之可存取的角色
+                </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form name="menuRoleForm" id="menuRoleForm" class="kt-form kt-form--fit kt-form--label-right">
+                <input type="hidden" name="MenuID" id="MenuID" />
+                <div class="modal-body">
+                    @{
+                        Html.RenderAction("RoleFormGroupHTML", "Roles");
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary btn-widest">送出</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!--end::Modal-->

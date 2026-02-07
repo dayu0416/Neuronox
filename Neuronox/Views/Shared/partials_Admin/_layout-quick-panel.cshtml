@@ -1,0 +1,136 @@
+﻿<!-- Quick Panel -->
+<div id="kt_quick_panel" class="kt-quick-panel">
+    <a href="#" class="kt-quick-panel__close" id="kt_quick_panel_close_btn"><i class="flaticon2-delete"></i></a>
+    <div class="kt-quick-panel__nav">
+        <ul class="nav nav-tabs nav-tabs-line nav-tabs-bold nav-tabs-line-3x nav-tabs-line-brand kt-notification-item-padding-x" role="tablist">
+            <li class="nav-item active">
+                <a class="nav-link active" data-toggle="tab" href="#kt_quick_panel_tab_notifications" role="tab">權限角色</a>
+            </li>
+
+            <li class="kt-hidden nav-item">
+                <a class="nav-link" data-toggle="tab" href="#kt_quick_panel_tab_logs" role="tab">Audit Logs</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="tab" href="#kt_quick_panel_tab_settings" role="tab">Debug</a>
+            </li>
+        </ul>
+    </div>
+    <div class="kt-quick-panel__content">
+        <div class="tab-content">
+
+            <div class="tab-pane fade show kt-scroll active" id="kt_quick_panel_tab_notifications" role="tabpanel">
+                <div class="kt-notification">
+                    <a href="/Menus/List" class="kt-notification__item">
+                        <div class="kt-notification__item-icon">
+                            <i class="la la-navicon kt-font-warning"></i>
+                        </div>
+                        <div class="kt-notification__item-details">
+                            <div class="kt-notification__item-title"> 左側選單設定 </div>
+                            <div class="kt-notification__item-time"> Menu </div>
+                        </div>
+                    </a>
+                    <a href="/Role/List" class="kt-notification__item">
+                        <div class="kt-notification__item-icon">
+                            <i class="la la-key kt-font-warning"></i>
+                        </div>
+                        <div class="kt-notification__item-details">
+                            <div class="kt-notification__item-title"> 角色管理 </div>
+                            <div class="kt-notification__item-time"> Role </div>
+                        </div>
+                    </a>
+                    <a href="/User/List" class="kt-notification__item">
+                        <div class="kt-notification__item-icon">
+                            <i class="la la-user kt-font-warning"></i>
+                        </div>
+                        <div class="kt-notification__item-details">
+                            <div class="kt-notification__item-title"> 使用者管理 </div>
+                            <div class="kt-notification__item-time"> Role </div>
+                        </div>
+                    </a>
+                    @*<a href="#" class="kt-notification__item">
+                        <div class="kt-notification__item-icon">
+                            <i class="la la-gear kt-font-success"></i>
+                        </div>
+                        <div class="kt-notification__item-details">
+                            <div class="kt-notification__item-title"> New user feedback received </div>
+                            <div class="kt-notification__item-time"> 8 hrs ago </div>
+                        </div>
+                    </a>
+                    <a href="#" class="kt-notification__item">
+                        <div class="kt-notification__item-icon">
+                            <i class="la la-gear kt-font-success"></i>
+                        </div>
+                        <div class="kt-notification__item-details">
+                            <div class="kt-notification__item-title"> System reboot has been successfully completed </div>
+                            <div class="kt-notification__item-time"> 12 hrs ago </div>
+                        </div>
+                    </a>
+                    <a href="#" class="kt-notification__item">
+                        <div class="kt-notification__item-icon">
+                            <i class="la la-gear kt-font-danger"></i>
+                        </div>
+                        <div class="kt-notification__item-details">
+                            <div class="kt-notification__item-title"> New order has been placed </div>
+                            <div class="kt-notification__item-time"> 15 hrs ago </div>
+                        </div>
+                    </a>*@
+                </div>
+            </div>
+            <div class="kt-hidden tab-pane fade kt-scroll" id="kt_quick_panel_tab_logs" role="tabpanel">
+                <div class="kt-notification-v2">
+                    <a href="#" class="kt-notification-v2__item">
+                        <div class="kt-notification-v2__item-icon">
+                            <i class="flaticon-bell kt-font-brand"></i>
+                        </div>
+                        <div class="kt-notification-v2__itek-wrapper">
+                            <div class="kt-notification-v2__item-title"> 5 new user generated report </div>
+                            <div class="kt-notification-v2__item-desc"> Reports based on sales </div>
+                        </div>
+                    </a>
+                    <a href="#" class="kt-notification-v2__item">
+                        <div class="kt-notification-v2__item-icon">
+                            <i class="flaticon2-box kt-font-danger"></i>
+                        </div>
+                        <div class="kt-notification-v2__itek-wrapper">
+                            <div class="kt-notification-v2__item-title"> 2 new items submited </div>
+                            <div class="kt-notification-v2__item-desc"> by Grog John </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+           <div class="tab-pane kt-quick-panel__content-padding-x fade kt-scroll" id="kt_quick_panel_tab_settings" role="tabpanel">
+                <form class="kt-form">
+                        <div class="kt-heading kt-heading--sm kt-heading--space-sm">Session</div>
+
+                       @foreach (string key in Session.Contents)
+                        {
+                            string value = "<code style='color:black'>Session[\"" + key + "\"] = </code><code>" + Session[key] + "</code><br>";
+
+                            @(Html.Raw(value));
+                        }
+                        @if (((List<int>)Session["RoleIDList"]).Intersect(new List<int> { 2, 3 }).Any())
+                        {
+                        <div class="kt-separator kt-separator--space-md kt-separator--border-dashed"></div>
+                        <div class="kt-heading kt-heading--sm kt-heading--space-sm">WebConfig</div>
+                            if ((string)Session["DeptID"] == "G611")
+                            {
+                                Dictionary<string/*name*/, string/*connectionString*/> keyValue = System.Configuration.ConfigurationManager.ConnectionStrings
+                                                                                                    .Cast<System.Configuration.ConnectionStringSettings>()
+                                                                                                    .ToDictionary(v => v.Name, v => v.ConnectionString);
+
+                                <pre style="font-size:12px">
+                                @foreach (KeyValuePair<string, string> item in keyValue)
+                                {
+                                    @(Html.Raw("<div style='margin:5px 0'><small><mark>" + item.Key + ":</mark> " + item.Value + "/<small></div>"));
+                                }
+                                </pre>
+                            }
+
+                        }
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end::Quick Panel -->

@@ -1,0 +1,51 @@
+﻿@model IEnumerable<Neuronox.Models.Menu>
+@{
+
+    //英文版時，在超鏈結前補上路徑
+    string _lg = ViewBag.lang;
+    string _lgPath = _lg == "en" ? "/en" : "";
+
+
+    var _Name_Text = "";
+    foreach (var thisMenu in Model)
+    {
+        if (ViewBag.lang == "tw")
+        {
+            if (thisMenu.IsActive != 1) { continue; }
+
+            _Name_Text = thisMenu.Name_Text;
+        }
+        else if (ViewBag.lang == "en")
+        {
+            if (thisMenu.IsActive_en != 1){ continue; }
+
+            _Name_Text = thisMenu.Name_Text_en;
+        }
+
+        @Html.Raw("<li><a class='Level1 fontColorPrincipal' href='javascript:;'>" + _Name_Text + "</a>");
+
+        @Html.Raw("<div class='asideSubMenu articles'>");
+        foreach (var menuItem in thisMenu.Menu1.OrderBy(x => x.Priority))
+        {
+            if (ViewBag.lang == "tw")
+            {
+                if (menuItem.IsActive != 1) { continue; }
+
+                _Name_Text = menuItem.Name_Text;
+            }
+            else if (ViewBag.lang == "en")
+            {
+                if (menuItem.IsActive_en != 1) { continue; }
+
+                _Name_Text = menuItem.Name_Text_en;
+            }
+
+            @Html.Raw("<a class='Level2 id" +menuItem.MenuID+ "' href='" + _lgPath + thisMenu.A_Tag_Href + "-" + menuItem.MenuID + "'>" + _Name_Text + "</a>");
+        }
+
+        @Html.Raw("</div>");
+        @Html.Raw("</li>");
+    }
+}
+
+

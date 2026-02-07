@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Neuronox.Models.Menu>
+
+@{
+
+    //英文版時，在超鏈結前補上路徑
+    string _lg = ViewBag.lang;
+    string _lgPath = _lg == "en" ? "/en" : "";
+
+
+    var _Name_Text = "";
+    foreach (var thisMenu in Model)
+    {
+        if (ViewBag.lang == "tw")
+        {
+            if (thisMenu.IsActive != 1) { continue; }
+
+            _Name_Text = thisMenu.Name_Text;
+        }
+        else if (ViewBag.lang == "en")
+        {
+            if (thisMenu.IsActive_en != 1){ continue; }
+
+            _Name_Text = thisMenu.Name_Text_en;
+        }
+
+        @Html.Raw("<li><div class='title'><a>" + _Name_Text + "</a></div>");
+
+        @Html.Raw("<div class='subMenu'>");
+        foreach (var menuItem in thisMenu.Menu1.OrderBy(x => x.Priority))
+        {
+            if (ViewBag.lang == "tw")
+            {
+                if (menuItem.IsActive != 1) { continue; }
+
+                _Name_Text = menuItem.Name_Text;
+            }
+            else if (ViewBag.lang == "en")
+            {
+                if (menuItem.IsActive_en != 1) { continue; }
+
+                _Name_Text = menuItem.Name_Text_en;
+            }
+
+            @Html.Raw("<a href='" + _lgPath + thisMenu.A_Tag_Href + "-" + menuItem.MenuID + "'><i class='icons'></i>" + _Name_Text + "</a>");
+        }
+
+        @Html.Raw("</div>");
+        @Html.Raw("</li>");
+    }
+}
+
+
+
+            @*@{
+                    foreach (var thisMenu in _web_ServiceMenu.OrderBy(m => m.Priority))
+                    {
+                        @Html.Raw("<li><div class='title'><a>" + thisMenu.Name_Text + "</a></div>");
+                        if (thisMenu.Menu1.Where(m => m.IsActive == 1).Any())
+                        {
+                            @Html.Raw("<div class='subMenu'>");
+                            foreach (var menuItem in thisMenu.Menu1.Where(m => m.IsActive == 1).OrderBy(x => x.Priority))
+                            {
+                                @Html.Raw("<a href='" + thisMenu.A_Tag_Href + "-" + menuItem.MenuID + "'><i class='icons'></i>" + menuItem.Name_Text + "</a>");
+                            }
+                            @Html.Raw("</div>");
+
+                        }
+                        @Html.Raw("</li>");
+                    }
+                }*@

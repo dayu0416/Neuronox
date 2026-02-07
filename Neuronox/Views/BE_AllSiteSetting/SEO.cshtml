@@ -1,0 +1,119 @@
+﻿
+@model Neuronox.Models.SiteSetting
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "SEO / Head 區設定";
+}
+
+
+@* //控制前端 Metronic 的 kt-subheader 區段 (含導覽列Breadcrumbs) *@
+@using Neuronox.ViewModel;
+@{
+    SubheaderAndBreadcrumbs _sab = new SubheaderAndBreadcrumbs();
+    _sab.IsSubheaderHidden = false;
+    _sab.Subheader__title = ViewBag.Title;
+    _sab.Breadcrumbs.Add(new Breadcrumb { Link = "#", LinkText = "全站設定", IsActive = false });
+    //_sab.Breadcrumbs.Add(new Breadcrumb { Link = "", LinkText = "This Page", IsActive = true });
+    ViewBag.thisSAB = _sab;
+}
+
+@section HEAD_PAGE_STYLES{
+
+}
+
+@section BOTTOM_Page_Scripts{
+    <script src="~/JS/BE_AllSiteSetting/SEO.js"></script>
+}
+
+<div class="kt-portlet">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <h3 class="kt-portlet__head-title">
+                @ViewBag.Title
+            </h3>
+        </div>
+    </div>
+    <!--Form-->
+    <form id="eForm" class="kt-form">
+        <input type="hidden" name="UID" value="@(Model.UID)" />
+        <div class="kt-portlet__body">
+            <div class="row">
+                <div class="col-xl-1"></div>
+                <div class="col-xl-10">
+                    <div class="kt-section kt-section--first">
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">全站 Title 後置詞:</label>
+                            <div class="col-9">
+                                <input name="Title_TailText" value="@(Model.Title_TailText)" class="form-control" />
+                                <span class="form-text text-muted">網頁之 title 後會附加上此段文字</span>
+                                <span class="form-text text-muted"><span class="text-danger">客製化之頁面，將以該頁面之後台設定為主!!</span></span>
+                            </div>
+                        </div>
+                        <div class="form-group row d-none">
+                            <label class="col-3 col-form-label">全站 Title 後置詞<mark>(英文版)</mark>:</label>
+                            <div class="col-9">
+                                <input name="Title_TailText_en" value="@(Model.Title_TailText_en)" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">全站 Head 區 Meta 設定:</label>
+                            <div class="col-9">
+                                <textarea name="HeadMeta" class="form-control" rows="4">@Model.HeadMeta</textarea>
+                                <span class="form-text text-muted">網頁之 head 區內之未端加上此段語法(Meta)</span>
+                            </div>
+                        </div>
+                        <div class="form-group row d-none">
+                            <label class="col-3 col-form-label">全站 Head 區 Meta 設定<mark>(英文版)</mark>:</label>
+                            <div class="col-9">
+                                <textarea name="HeadMeta_en" class="form-control" rows="4">@Model.HeadMeta_en</textarea>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">全站 Head 區 CSS 語法:</label>
+                            <div class="col-9">
+                                <textarea name="HeadEndCSS" class="form-control" rows="4">@Model.HeadEndCSS</textarea>
+                                <span class="form-text text-muted">網頁之 head 區內之未端加上此段語法(CSS)</span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">全站 Head 區 JS 語法:</label>
+                            <div class="col-9">
+                                <textarea name="HeadEndJS" class="form-control" rows="4">@Model.HeadEndJS</textarea>
+                                <span class="form-text text-muted">網頁之 head 區內之未端加上此段語法(JS)</span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <label class="col-3 col-form-label">全站 Body 底端 JS 語法:</label>
+                            <div class="col-9">
+                                <textarea name="BodyEndJS" class="form-control" rows="4">@Model.BodyEndJS</textarea>
+                                <span class="form-text text-muted">網頁之 body 區內之未端加上此段語法(Js)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-1"></div>
+            </div>
+
+        </div>
+        <div class="kt-portlet__foot">
+            <div class="row">
+                <div class="col-xl-1"></div>
+                <div class="col-xl-10">
+
+                    <div class="kt-form__actions">
+                        <div class="row">
+                            <div class="col-3"></div>
+                            <div class="col-9">
+                                <button type="submit" class="btn btn-success btn-wide">送出</button>
+                                <button type="reset" class="btn btn-secondary">重設</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-1"></div>
+            </div>
+        </div>
+
+    </form>
+    <!--end::Form-->
+</div>

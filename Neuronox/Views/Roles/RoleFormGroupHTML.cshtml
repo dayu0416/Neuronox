@@ -1,0 +1,24 @@
+﻿@model IEnumerable<Neuronox.Models.Role>
+@{
+    Layout = null;
+}
+
+
+<div class="form-group">
+    @*<label>角色列表</label>*@
+
+    <div class="kt-checkbox-list">
+        @foreach (var item in Model.Where(m => m.RoleID >= 8))
+        {
+            <label class="kt-checkbox kt-checkbox--bold kt-checkbox--success">
+                <input type="checkbox" name="RoleID" id="role@(item.RoleID)" value="@(item.RoleID)">
+                @Html.DisplayFor(modelItem => item.Name)
+                <small class="kt-font-info">@Html.DisplayFor(modelItem => item.Remark)</small>
+                <span></span>
+            </label>
+        }
+    </div>
+
+    @*<span class="form-text text-muted">Some help text goes here</span>*@
+</div>
+

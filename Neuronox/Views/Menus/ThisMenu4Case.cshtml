@@ -1,0 +1,87 @@
+﻿@model Neuronox.Models.Menu
+@{
+    Layout = null;
+}
+
+
+<div class="list-group-item nested-@(Model.LayerLevel)" data-id="@(Model.MenuID)" data-group-name="@(Model.GroupName)">
+    <div class="dd-menu__head">
+        <div class="dd-menu__head-label">
+            @*<small class="kt-font-danger"> @(Model.MenuID) </small>*@
+
+            @Model.Name_Text
+
+            @if (Model.IconClass != null) { 
+                <i class="@(Model.IconClass)"></i>
+            }
+            @if (Model.IsActive == 0 && Model.IsActive_en == 0)
+            {
+                <span class="is-active">
+                    <span class="kt-badge kt-badge--danger kt-badge--inline">下架</span>
+                </span>
+            }
+            @if (Model.IsActive == 1)
+            {
+                <span class="is-active">
+                    <span class="kt-badge kt-badge--accent kt-badge--md d-none">中</span>
+                </span>
+            }
+            @if (Model.IsActive_en == 1)
+            {
+                <span class="is-active">
+                    <span class="kt-badge kt-badge--success kt-badge--md d-none">英</span>
+                </span>
+            }
+        </div>
+        <div class="dd-menu__head-toolbar">
+            <div class="dd-menu__head-group">
+                @if (Model.LayerLevel > 0)
+                {
+                <button href="#"
+                        data-toggle="modal" data-target="#menu_modal"
+                        class="btn btn-success btn-pill btn-sm editBtn d-none" data-id="@(Model.MenuID)" data-name-text="@(Model.Name_Text)">
+                    <i class="flaticon2-edit"></i> 修改
+                </button>
+                }
+                @if (Model.LayerLevel < 2)
+                {
+                    <button href="#" class="btn btn-brand btn-pill btn-sm addChildBTN"
+                            data-toggle="modal" data-target="#menu_modal"
+                            data-name-text="@(Model.Name_Text)"
+                            data-p-menu-id="@(Model.MenuID)"
+                            data-group-name="@(Model.GroupName)"
+                            data-layer-level="@(Model.LayerLevel+1)">
+                        <i class="flaticon2-add-1"></i> 新增分類
+                    </button>
+                }
+                
+                @if (Model.Menu1.Count == 0)
+                {
+                <button class="btn btn-danger btn-icon btn-pill btn-sm delBTN d-none" data-id="@(Model.MenuID)" data-name-text="@(Model.Name_Text)">
+                    <i class="flaticon-delete"></i>
+                </button>
+                }
+                @*@if (Model.Menu1.Count > 0)
+                {
+                    <button class="btn btn-sm btn-icon btn-dark btn-pill openCloseBTN"><i class="la la-angle-up"></i></button>
+                }*@
+
+                @if (Model.LayerLevel > 0)
+                {
+                    <button class="btn btn-outline-hover-info btn-sm btn-elevate btn-circle btn-icon handle"><i class="la la-arrows-v"></i></button>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="list-group nested-sortable" data-sortable-group="G@(Model.LayerLevel)" data-group-by-id="@(Model.MenuID)">
+
+        @if (Model.Menu1.Any() && Model.LayerLevel < 2)
+        {
+            foreach (var menuItem in Model.Menu1.OrderBy(x => x.Priority))
+            {
+                @Html.Action("ThisMenu4Service", "Menus", new { MenuID = menuItem.MenuID })
+            }
+        }
+    </div>
+
+</div>

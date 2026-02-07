@@ -1,0 +1,42 @@
+﻿<!--begin: Head -->
+<div class="kt-user-card kt-user-card--skin-light kt-notification-item-padding-x">
+        <div class="kt-user-card__avatar">
+        <img class="kt-radius-100"  alt="Pic" src="~/Images/avatar.png" />
+        <!--use below badge element instead the user avatar to display username's first letter(remove kt-hidden class to display it) -->
+        <span class="kt-badge kt-badge--username kt-badge--unified-success kt-badge--lg kt-badge--rounded kt-badge--bold kt-hidden">S</span>
+        </div>
+    <div class="kt-user-card__badge ml-3">
+        <div class="kt-user-card__name pl-0">@Session["Name"]</div>
+        <div class="">
+             <div>網站管理者</div>
+             <div><span id="myDeptName">@Session["DeptName"]</span> - <span id="myTitleCaption">@Session["TitleCaption"]</span></div>
+            <div><span id="myAccountID">@Session["AccountID"]</span> / <span id="myDeptID">@Session["DeptID"]</span></div>
+        </div>
+    </div>
+</div>
+<!--end: Head -->
+<!--begin: Navigation -->
+<div class="kt-notification">
+    <ul class="kt-nav kt-nav--skin-light" style="padding: 1rem 0">
+        <li class="kt-nav__item">
+            <a href="#" class="kt-nav__link">
+                <i class="kt-nav__link-icon flaticon-share"></i>
+                <span class="kt-nav__link-text">
+                    @Session["EMail"]
+                </span>
+            </a>
+        </li>
+        <li class="kt-nav__item">
+            <a href="#" class="kt-nav__link">
+                <i class="kt-nav__link-icon flaticon-share"></i>
+                <span class="kt-nav__link-text">
+                    @Session["DeptNameList"]
+                </span>
+            </a>
+        </li>
+    </ul>
+    <div class="kt-notification__custom kt-space-between">
+        <a href="~/Logout" class="btn btn-label btn-label-brand btn-sm btn-bold">Sign Out</a>
+    </div>
+</div>
+<!--end: Navigation -->

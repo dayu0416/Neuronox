@@ -1,0 +1,55 @@
+﻿@model IEnumerable<Neuronox.Models.Menu>
+
+@{
+
+    //英文版時，在超鏈結前補上路徑
+    string _lg = ViewBag.lang;
+    string _lgPath = _lg == "en" ? "/en" : "";
+
+                    @*<li class="has-child">
+                        <a href="">生活美容</a>
+                        <ul class="child-list">
+                            <li><a href="">子選單</a></li>
+                            <li>
+                                <a href="">子選單</a>
+                            </li>
+                            <li>
+                                <a href="">子選單</a>
+                            </li>
+                        </ul>
+                    </li>*@
+
+    foreach (var thisMenu in Model)
+    {
+    @Html.Raw("<li class='has-child'>");
+
+    @Html.Raw("<a href='javascript:void(0)'>" + thisMenu.Name_Text + "</a>");
+
+
+
+
+        @Html.Raw("<ul class='child-list'>");
+        foreach (var menuItem in thisMenu.Menu1.OrderBy(x => x.Priority).Where(m=> m.IsActive == 1))
+        {
+            //if (ViewBag.lang == "tw")
+            //{
+            //    if (menuItem.IsActive != 1) { continue; }
+
+            //    _Name_Text = menuItem.Name_Text;
+            //}
+            //else if (ViewBag.lang == "en")
+            //{
+            //    if (menuItem.IsActive_en != 1) { continue; }
+
+            //    _Name_Text = menuItem.Name_Text_en;
+            //}
+
+
+            @Html.Raw("<li><a href='/device/intro-" + menuItem.MenuID + "'>" + menuItem.Name_Text+ "</a></li>");
+        }
+
+        @Html.Raw("</ul>");
+    }
+}
+
+

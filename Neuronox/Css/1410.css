@@ -1,0 +1,67 @@
+.swiper {
+    height: 1680px !important;
+    /* border: 10px solid rgb(36, 99, 236); */
+  }
+
+  #corner-logo {
+    width: 420px 
+  }
+ 
+  /*#corner-logo ::after{
+    content:"1410.css";
+    color:red;
+    font-size:200%;
+    font-weight:bolder;
+  }*/
+
+#clinic-area {
+    padding-bottom: 0 !important;
+}
+
+
+.slide1 .info-left {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    bottom: 4%;
+    /*right: 7%;*/
+    left: calc(50% + 500) !important;
+    overflow: hidden;
+    text-align: center;
+}
+
+
+.slide1 .hyper_text {
+    text-align: left;
+    color: white;
+    text-shadow: 2px 2px 3px rgb(0, 0, 0);
+    line-height: 2.1em;
+    font-size: 18px;
+    font-weight: 300;
+    padding: 1.5rem 0 1.5rem 0rem;
+    letter-spacing: 2px;
+    font-family: 'Noto Sans TC', sans-serif;
+}
+
+.slide2 .info-right {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    bottom: 4%;
+    /*right: 7%;*/
+    left: calc(50% + 500) !important;
+    overflow: hidden;
+    text-align: center;
+}
+
+  .slide2 .hyper_text{
+    text-align: left;
+    color:white;
+    text-shadow: 2px 2px 3px rgb(0, 0, 0);
+    line-height: 2.1em;
+    font-size: 18px;
+    font-weight: 300;
+    padding: 1.5rem 0 1.5rem 0rem;
+    letter-spacing: 2px;
+    font-family: 'Noto Sans TC', sans-serif;
+  }

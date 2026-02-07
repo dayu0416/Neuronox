@@ -1,0 +1,59 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutNoHeader_Footer.cshtml";
+    ViewBag.Title = "ContentEmbed";
+}
+
+@section PageStyle{
+
+    <link href="~/CSS/vaser.css" rel="stylesheet" />
+    <link href="~/CSS/BE_PartialHTML/EditingMode.css" rel="stylesheet" />
+
+    <style>
+    </style>
+}
+
+@section PageScript{
+    <script src="~/JS/BE_PartialHTML/EditingMode.js"></script>
+    <script>
+
+
+    </script>
+}
+
+
+@if (ViewBag.MenuId == 98)
+{
+    <link href="~/CSS/doctor.css" rel="stylesheet" />
+    <div id="experienceBGr">
+        @Html.Partial("~/Views/doctor/experience.cshtml", new ViewDataDictionary { { "lang", ViewBag.LG } })
+    </div>
+
+    <div id="drPeople">
+        @Html.Partial("~/Views/doctor/drPeople.cshtml", new ViewDataDictionary { { "lang", ViewBag.LG } })
+    </div>
+
+}
+
+@if (ViewBag.MenuId == 99)
+{
+    <link href="~/CSS/anesthetist.css" rel="stylesheet" />
+    <div id="experience">
+        @Html.Partial("~/Views/anesthetist/experience.cshtml", new ViewDataDictionary { { "lang", ViewBag.LG } })
+    </div>
+
+    <div id="education">
+        @Html.Partial("~/Views/anesthetist/education.cshtml", new ViewDataDictionary { { "lang", ViewBag.LG } })
+    </div>
+
+    <div id="explain">
+        @Html.Partial("~/Views/anesthetist/explain.cshtml", new ViewDataDictionary { { "lang", ViewBag.LG } })
+    </div>
+}
+
+@if (ViewBag.MenuId == 100)
+{
+
+}
+
+@*@Html.Partial("vaser/all")*@

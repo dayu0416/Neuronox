@@ -1,0 +1,32 @@
+﻿.note-btn-group .dropdown-menu > li > a {
+    color: #666666
+}
+
+
+.note-editable {
+    color: #282828;
+    font-size: 20px;
+    font-family: "微軟正黑體", "Microsoft JhengHei", "Microsoft JhengHei UI", 'Droid Sans', 'Noto Sans TC', "Nanum Gothic", "游ゴシック", YuGothic, "ヒラギノ角ゴ Pro", "Hiragino Kaku Gothic Pro", "メイリオ", "Meiryo", "\5FAE\8F6F\96C5\9ED1", "微软雅黑体", "Microsoft YaHei", Arial, sans-serif;
+}
+
+
+.note-editable h1, .note-editable h2, .note-editable h3, .note-editable h4, .note-editable h5, .note-editable h6, .note-editable h7, .note-editable h8 {
+    color: #575777;
+    font-weight: 600;
+    font-size: 25px;
+    margin: 0 0 15px 0;
+}
+
+
+    .note-editable p {
+        color: #282828;
+        font-size: 20px;
+    }
+
+
+.note-editable ul, ol {
+    padding-left: 30px;
+}
+    .note-editable ul li, ol li {
+        margin-bottom: 10px;
+    }

@@ -1,0 +1,134 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+    ViewBag.Title = "圖片上傳sample頁";
+}
+
+
+@* //控制前端 Metronic 的 kt-subheader 區段 (含導覽列Breadcrumbs) *@
+@using Neuronox.ViewModel;
+@{
+    SubheaderAndBreadcrumbs _sab = new SubheaderAndBreadcrumbs();
+    _sab.IsSubheaderHidden = false;
+    _sab.Subheader__title = "圖片上傳sample頁";
+    _sab.Breadcrumbs.Add(new Breadcrumb { Link = "#", LinkText = "Test", IsActive = false });
+    //_sab.Breadcrumbs.Add(new Breadcrumb { Link = "", LinkText = "This Page", IsActive = true });
+    ViewBag.thisSAB = _sab;
+}
+
+@section HEAD_PAGE_STYLES{
+    <link href="~/CSS/BE_PagePhoto/PhotoManager.css" rel="stylesheet" />
+}
+
+@section BOTTOM_Page_Scripts{
+
+    <script>
+        var _ddOptionsString = '<option value="10">首頁 Banner（1920 x ?）</option>';
+        _ddOptionsString += '<option value="11">首頁 Banner 上文字圖檔（613 x 249）</option>';
+    </script>
+    <script src="~/JS/BE_PagePhoto/PhotoManager.js"></script>
+}
+
+
+<div class="kt-portlet kt-portlet--mobile">
+    <div class="kt-portlet__head">
+        <div class="kt-portlet__head-label">
+            <h3 class="kt-portlet__head-title">
+                圖片管理
+            </h3>
+        </div>
+    </div>
+    <div class="kt-portlet__body">
+
+        <div class="row">
+            <div class="col-md-12">
+                <button type="button" class="btn btn-bold btn-dark btn-photo-manager"
+                        data-pcid="7"
+                        >
+                    @*要調整 data-uid = "7" *@
+                    Launch
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!--Modal-->
+<div class="modal fade" id="kt_modal_photo_manager" tabindex="-1" role="dialog" aria-labelledby="kt_modal_photo_manager" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">圖片上傳與管理</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form class="kt-form kt-form--label-right" id="myForm" method="post">
+                <div class="modal-body">
+                    <div class="kt-portlet__body">
+                        <div class="form-group row">
+                            <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+                                <ol class="carousel-indicators"></ol>
+                                <div class="carousel-inner">
+                                </div>
+                                <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="sr-only">Previous</span>
+                                </a>
+                                <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="sr-only">Next</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="kt-separator kt-separator--border-dashed kt-separator--space-lg kt-separator--portlet-fit"></div>
+
+                        <div class="form-group row">
+                            <div class="col-12">
+                                <div class="kt-radio-inline">
+                                    <label class="kt-radio kt-radio--bold  kt-radio--brand">
+                                        <input type="radio" name="type" value="1" checked> Banner（1920 x ?）
+                                        <span></span>
+                                    </label>
+                                    <label class="kt-radio kt-radio--bold  kt-radio--brand">
+                                        <input type="radio" name="type" value="2"> 案例主圖（442 x 442）
+                                        <span></span>
+                                    </label>
+                                    <label class="kt-radio kt-radio--bold  kt-radio--brand">
+                                        <input type="radio" name="type" value="3"> Blog 文章縮圖 ( 340 x 255 )
+                                        <span></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-12">
+                                <div class="dropzone1">
+                                    <div class="kt-dropzone__msg dz-message needsclick">
+                                        <h5 class="kt-dropzone__msg-title">
+                                            拖曳圖片 或 點擊此上傳圖片
+                                            <br />
+                                            <br />
+                                            <span class="kt-font-danger kt-font-sm">（一次最多上傳十張圖）</span>
+                                        </h5>
+                                        <span class="kt-dropzone__msg-desc"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="photo_name" style="display:none">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">關閉</button>
+                        <button type="submit" class="btn btn-primary">送出</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+<!--end::Modal-->

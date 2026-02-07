@@ -1,0 +1,37 @@
+﻿
+@{
+    Layout = "~/Views/Shared/_LayoutNoHeader_Footer.cshtml";
+    ViewBag.Title = "ContentEmbed";
+}
+
+@section PageStyle{
+    <link rel="stylesheet" href="~/Kit/bootstrap-5.1.3/bootstrap.min.css" />
+    <link href="~/CSS/layout.css" rel="stylesheet" />
+    <link href="~/CSS/index.css" rel="stylesheet" />
+    <link href="~/CSS/BE_PartialHTML/EditingModeV1.1.css" rel="stylesheet" />
+
+    @*修正*@
+    <style>
+        .cards-banner {
+            top: 30px;
+        }
+
+        .about-us {
+            padding-top: 240px;
+        }
+    </style>
+}
+
+@section PageScript{
+    <script src="~/JS/BE_PartialHTML/EditingModeV1.1.js"></script>
+    <script>
+        $(".cards-static a").click(function (e) {
+            e.preventDefault();
+        });
+    </script>
+}
+
+<main>
+    @Html.Partial("~/Views/Home/SectionA.cshtml", new ViewDataDictionary { { "lang", ViewBag.LG } })
+</main>
+
